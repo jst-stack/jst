@@ -5,6 +5,7 @@ import {
 	createEntityPublicApi,
 	createFeatureEntry,
 	createFetchAdapter,
+	createInvalidation,
 	createMapper,
 	createModel,
 	createMswHandler,
@@ -49,6 +50,7 @@ function planOwnedFiles(plan) {
 	const { files, kind, name, publicApiSuffix, typeName, values } = plan
 	if (kind === 'entity') {
 		files.set(`model/${name}.model.ts`, createModel(typeName))
+		files.set(`model/${name}.invalidate.ts`, createInvalidation(typeName))
 		files.set(`${name}${publicApiSuffix}.ts`, createEntityPublicApi(typeName, name, values.repository, values.stateful))
 		return
 	}

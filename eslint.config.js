@@ -2,6 +2,24 @@ import antfu from '@antfu/eslint-config'
 import jst from '@jst-stack/eslint-plugin'
 import policy from './jst.config.ts'
 
+const SHARED_PLUGINS = new Map([['@stylistic', 'style'], ['@typescript-eslint', 'ts']])
+
+function alignSharedPlugins(config) {
+	const plugins = {}
+	for (const [name, plugin] of Object.entries(config.plugins ?? {})) {
+		if (!SHARED_PLUGINS.has(name)) {
+			plugins[name] = plugin
+		}
+	}
+	const rules = {}
+	for (const [name, value] of Object.entries(config.rules ?? {})) {
+		const shared = [...SHARED_PLUGINS].find(([prefix]) => name.startsWith(`${prefix}/`))
+		rules[shared ? `${shared[1]}/${name.slice(shared[0].length + 1)}` : name] = value
+	}
+	const files = config.files?.map(pattern => pattern.startsWith('**/') ? `src/${pattern}` : pattern)
+	return { ...config, files, plugins, rules }
+}
+
 export default antfu(
 	{
 		react: true,
@@ -32,6 +50,7 @@ export default antfu(
 			css: true,
 		},
 		ignores: [
+			'.codebase-memory/**',
 			'.react-router/**',
 			'build/**',
 			'coverage/**',
@@ -54,7 +73,7 @@ export default antfu(
 			'react-refresh/only-export-components': ['error', { extraHOCs: ['reatomComponent'] }],
 		},
 	},
-	...jst.createConfig(policy),
+	...jst.createConfig(policy).map(alignSharedPlugins),
 	{
 		files: ['scripts/**/*.{js,mjs,ts}', 'scripts/**/__tests__/**/*.ts', 'e2e/**/*.ts'],
 		rules: {
