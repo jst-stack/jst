@@ -45,7 +45,7 @@ async function promptSharedValues(kind, values, prompts) {
 	if (kind === 'feature' || kind === 'module') {
 		publicApi = await resolveBoolean(values.public, prompts, 'Expose a public API?')
 	}
-	return { public: publicApi, stateful, tests, ui }
+	return { public: publicApi, standalone: values.standalone ?? false, stateful, tests, ui }
 }
 
 async function resolveBoolean(value, prompts, label, fallback = false) {

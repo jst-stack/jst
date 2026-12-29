@@ -15,7 +15,7 @@ description: Implement or review product code in this React starter using model-
 
 Inspect the nearest complete slice before editing. Keep the smallest complete vertical slice and preserve the architecture kernel when replacing the reference domain.
 
-For every new entity, feature, module, or widget, run `npm run create:slice -- --help` and generate the boundary before implementing it. Use `--stateful` for a Reatom workflow and the relevant entity flags for repository/service/persistence. Extend the generated store, entry, view, public API, and tests; do not reconstruct their framework or lint conventions from dependency internals.
+For every new entity, feature, module, or widget, run `npm run create:slice -- --help` and generate the boundary before implementing it. Use `--stateful` for a Reatom workflow and the relevant entity flags for repository/service/persistence. Pass `--standalone` when the slice will be wired later, so the dead-code gate accepts it before it is reachable. Extend the generated store, entry, view, public API, and tests; do not reconstruct their framework or lint conventions from dependency internals.
 
 ## Model first
 

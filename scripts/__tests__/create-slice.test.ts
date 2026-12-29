@@ -18,6 +18,8 @@ it('prints discoverable command help', async () => {
 	expect(stdout).toContain('--repository')
 	expect(stdout).toContain('--msw')
 	expect(stdout).toContain('--public')
+	expect(stdout).toContain('--standalone')
+	expect(stdout).toContain('--standalone')
 	expect(stdout).toContain('--no-install')
 })
 
@@ -230,6 +232,25 @@ it('plans every optional dependency through replaceable slice adapters', async (
 		await rm(root, { force: true, recursive: true })
 	}
 }, 30_000)
+
+it('marks standalone slices so knip accepts them before wiring', async () => {
+	const root = await mkdtemp(resolve(tmpdir(), 'jst-slice-standalone-'))
+	try {
+		await prepareTypecheckFixture(root)
+		await writeFile(resolve(root, 'knip.config.js'), await readFile(resolve(repositoryRoot, 'knip.config.js'), 'utf8'))
+		await execute(process.execPath, [script, 'feature', 'readingList', '--stateful', '--no-install'], { cwd: root })
+		expect(await getKnipFailure(root)).toContain('readingList.public.ts')
+		const { stdout } = await execute(process.execPath, [script, 'module', 'projectManagement', '--stateful', '--standalone', '--no-install'], { cwd: root })
+		expect(stdout).toContain('marked standalone')
+		expect(await readFile(resolve(root, 'src/modules/projectManagement/projectManagement.public.ts'), 'utf8'))
+			.toMatch(/^\/\/ jst-standalone\n/u)
+		const failure = await getKnipFailure(root)
+		expect(failure).not.toContain('projectManagement')
+	}
+	finally {
+		await rm(root, { force: true, recursive: true })
+	}
+}, 40_000)
 
 it('generates the complete entity option set in lint order', async () => {
 	const root = await mkdtemp(resolve(tmpdir(), 'jst-slice-complete-'))

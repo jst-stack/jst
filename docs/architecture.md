@@ -124,6 +124,8 @@ npm run create:slice -- widget accountSummary
 
 The generator prints the public entry to compose from an owning page or higher layer. Knip deliberately rejects a newly generated but unreachable slice, so connect that public entry before running the complete quality gate.
 
+Pass `--standalone` when the slice is intentionally unreferenced for now. The generator marks its files with `// jst-standalone` and `knip.config.js` treats them as entry points, so the dead-code gate accepts the slice until it is wired. Wiring it later needs no bookkeeping: remove the marker or keep it, the gate stops reporting the slice once something imports it.
+
 Add `--stateful` to an entity or feature when it needs a Reatom view model. A stateful feature scaffold includes the store, reactive entry, props-driven view, public API, and required Reatom packages:
 
 ```bash
