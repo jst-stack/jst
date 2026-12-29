@@ -251,7 +251,7 @@ it('generates the complete entity option set in lint order', async () => {
 
 		expect(stdout).not.toContain('installed tested dependency versions')
 		const publicApi = await readFile(resolve(root, 'src/entities/orderHistory/orderHistory.public.ts'), 'utf8')
-		expect(publicApi.indexOf('./orderHistory.store')).toBeLessThan(publicApi.indexOf('./model/orderHistory.model'))
+		expect(publicApi.indexOf('./model/orderHistory.invalidate')).toBeLessThan(publicApi.indexOf('./orderHistory.store'))
 		const test = await readFile(resolve(root, 'src/entities/orderHistory/__tests__/orderHistory.test.tsx'), 'utf8')
 		expect(test.indexOf('../model/orderHistory.mapper')).toBeLessThan(test.indexOf('../ui/orderHistory.component'))
 	}
