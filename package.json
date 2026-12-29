@@ -109,7 +109,6 @@
 		],
 		"ignore": [
 			"scripts/prepare-compatibility-release.d.mts",
-			"showcase/**",
 			"src/shared/lib/react.lib.ts",
 			"src/shared/ui/svgIcon.component.tsx",
 			"scripts/verify-release-tag.d.mts"
