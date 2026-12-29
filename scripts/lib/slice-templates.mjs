@@ -3,7 +3,11 @@ export function createModel(typeName) {
 }
 
 export function createEntityPublicApi(typeName, name, hasRepository, stateful) {
-	return `${stateful ? `export { ${typeName}Store } from './${name}.store'\n` : ''}export { create${typeName} } from './model/${name}.model'\nexport type { ${typeName} } from './model/${name}.model'\n${hasRepository ? `export { ${name}RepositoryToken } from './repository/${name}.repository'\nexport type { ${typeName}Repository } from './repository/${name}.repository'\n` : ''}`
+	return `export { invalidate${typeName} } from './model/${name}.invalidate'\nexport { create${typeName} } from './model/${name}.model'\nexport type { ${typeName} } from './model/${name}.model'\n${stateful ? `export { ${typeName}Store } from './${name}.store'\n` : ''}${hasRepository ? `export { ${name}RepositoryToken } from './repository/${name}.repository'\nexport type { ${typeName}Repository } from './repository/${name}.repository'\n` : ''}`
+}
+
+export function createInvalidation(typeName) {
+	return `export interface ${typeName}Invalidation {\n\tinvalidate: () => Promise<void>\n}\n\nexport async function invalidate${typeName}(): Promise<void> {\n\tawait Promise.resolve()\n}\n`
 }
 
 export function createComponent(componentName, name, style, stateful) {

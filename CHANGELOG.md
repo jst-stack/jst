@@ -2,6 +2,10 @@
 
 Notable changes to the JST application template are documented here.
 
+## 0.4.41
+
+- Aggregate the JST gate and profile end-to-end checks.
+
 ## 0.4.40
 
 - Align npm overrides with direct dependencies so generated slices install without EOVERRIDE.
