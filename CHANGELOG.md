@@ -2,6 +2,10 @@
 
 Notable changes to the JST application template are documented here.
 
+## 0.4.43
+
+- Accept standalone generated slices in the dead-code gate.
+
 ## 0.4.42
 
 - Keep policy exceptions when configuring the generated template.
