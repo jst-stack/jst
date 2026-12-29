@@ -2,6 +2,10 @@
 
 Notable changes to the JST application template are documented here.
 
+## 0.4.42
+
+- Keep policy exceptions when configuring the generated template.
+
 ## 0.4.41
 
 - Aggregate the JST gate and profile end-to-end checks.
