@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import process from 'node:process'
 
 const GATE_STEPS = [
+	{ name: 'typegen', script: 'typegen', fast: true },
 	{ name: 'lint', script: 'lint', fast: true },
 	{ name: 'doctor', script: 'doctor', fast: true },
 	{ name: 'unit', script: 'test:unit', fast: true },

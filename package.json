@@ -9,7 +9,8 @@
 	},
 	"scripts": {
 		"dev": "react-router dev",
-		"typecheck": "react-router typegen && tsc -b --pretty false",
+		"typegen": "react-router typegen",
+		"typecheck": "npm run typegen && tsc -b --pretty false",
 		"build": "npm run typecheck && react-router build",
 		"start": "react-router-serve ./build/server/index.js",
 		"lint": "eslint . --cache --cache-strategy content --max-warnings 0 && npm run lint:styles && npm run lint:architecture",
