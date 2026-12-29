@@ -123,7 +123,9 @@ async function updatePackageJson(options) {
 }
 
 async function configureStyles(style) {
-	await writeFile(resolve(root, 'jst.config.ts'), `import { defineConfig } from '@jst-stack/eslint-plugin'\n\nexport default defineConfig({\n\tstyles: {\n\t\tmoduleExtension: '${style}',\n\t},\n})\n`)
+	const configPath = resolve(root, 'jst.config.ts')
+	const config = await readFile(configPath, 'utf8')
+	await writeFile(configPath, config.replace(/moduleExtension: '[a-z]+'/u, `moduleExtension: '${style}'`))
 	if (style === 'css') {
 		return
 	}
