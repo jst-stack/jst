@@ -31,6 +31,7 @@ Options:
   --tests          add a colocated test
   --msw            add an MSW handler (requires --repository)
   --public         expose a feature or module public API
+  --standalone     mark the slice standalone so the gate accepts it before wiring
   --style <value>  use css or scss modules
   --no-install     do not install required packages
   --dry-run        print the file and dependency plan without writing
@@ -48,6 +49,7 @@ const command = parseArgs({
 		'msw': { type: 'boolean' },
 		'persistence': { type: 'boolean' },
 		'public': { type: 'boolean' },
+		'standalone': { type: 'boolean' },
 		'repository': { type: 'boolean' },
 		'service': { type: 'boolean' },
 		'stateful': { type: 'boolean' },
@@ -98,7 +100,7 @@ try {
 	for (const [relativePath, source] of plan.files) {
 		const path = resolve(temporary, relativePath)
 		await mkdir(dirname(path), { recursive: true })
-		await writeFile(path, source)
+		await writeFile(path, markStandalone(source, relativePath, values.standalone))
 	}
 	await rename(temporary, target)
 	movedToTarget = true
@@ -108,7 +110,9 @@ try {
 	process.stdout.write(`${[
 		`Created ${kind} slice at src/${layer}/${name}.`,
 		`Next: compose @/${layer}/${name}/${name}${policy.imports.publicApiSuffix} from an owning page or higher layer.`,
-		'Knip intentionally keeps the quality gate red until the new slice is reachable.',
+		...(values.standalone
+			? ['The slice is marked standalone; the dead-code gate accepts it until it is wired.']
+			: ['Knip intentionally keeps the quality gate red until the new slice is reachable.']),
 		...(values.install && (plan.dependencies.length || plan.devDependencies.length)
 			? ['JST installed tested dependency versions. Extend the generated imports and API; do not replace or inspect package internals.']
 			: []),
@@ -128,6 +132,10 @@ catch (error) {
 finally {
 	process.off('SIGINT', onSignal)
 	process.off('SIGTERM', onSignal)
+}
+
+function markStandalone(source, relativePath, standalone) {
+	return standalone && /\.[jt]sx?$/u.test(relativePath) && !relativePath.includes('__tests__') ? `// jst-standalone\n${source}` : source
 }
 
 async function readPolicy(root) {
