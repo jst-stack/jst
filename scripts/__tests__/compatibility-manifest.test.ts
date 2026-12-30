@@ -28,19 +28,19 @@ describe('compatibility manifest', () => {
 	it('agrees with the template version and the compatibility guide', async () => {
 		const compatibility = await readJson<Compatibility>('jst.compatibility.json')
 		const template = await readJson<TemplateManifest>('jst.template.json')
-		const guide = await readFile(resolve(root, 'docs/compatibility.md'), 'utf8')
+		const guide = await readFile(resolve(root, 'docs/reference/compatibility.md'), 'utf8')
 		expect(compatibility.template.version).toBe(template.templateVersion)
 		expect(compatibility.template.releaseTag).toBe(`v${template.templateVersion}`)
-		expect(guide).toContain(`| \`${compatibility.template.releaseTag}\` |`)
+		expect(guide).toContain(`| template | ${compatibility.template.releaseTag} |`)
 	})
 
-	it('documents the manifest release once as current and in the changelog', async () => {
+	it('documents the manifest release once in the guide and in the changelog', async () => {
 		const compatibility = await readJson<Compatibility>('jst.compatibility.json')
-		const versions = await readFile(resolve(root, 'docs/versions.md'), 'utf8')
+		const guide = await readFile(resolve(root, 'docs/reference/compatibility.md'), 'utf8')
 		const changelog = await readFile(resolve(root, 'CHANGELOG.md'), 'utf8')
-		const current = versions.split('\n').filter(line => line.includes('| Current |'))
-		expect(current).toHaveLength(1)
-		expect(current[0]).toContain(`| \`${compatibility.template.releaseTag}\` |`)
+		const pins = guide.split('\n').filter(line => line.startsWith('| template |'))
+		expect(pins).toHaveLength(1)
+		expect(pins[0]).toContain(compatibility.template.releaseTag)
 		expect(changelog).toContain(`## ${compatibility.template.version}\n`)
 	})
 

@@ -2,6 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
+import { generateCompatibilityTable } from './docs/generate/compatibility.mjs'
+import { replaceRegion } from './docs/lib/regions.mjs'
 
 export async function prepareCompatibilityRelease(root, input) {
 	validateInput(input)
@@ -11,7 +13,6 @@ export async function prepareCompatibilityRelease(root, input) {
 	const compatibility = JSON.parse(await readFile(compatibilityPath, 'utf8'))
 	const manifest = JSON.parse(await readFile(packagePath, 'utf8'))
 	const template = JSON.parse(await readFile(templatePath, 'utf8'))
-	const previousVersion = compatibility.template.version
 
 	compatibility.template = { releaseTag: `v${input.templateVersion}`, version: input.templateVersion }
 	compatibility.packages['@jst-stack/eslint-plugin'] = compatibleMinorRange(input.pluginVersion)
@@ -21,8 +22,7 @@ export async function prepareCompatibilityRelease(root, input) {
 	await writeJson(compatibilityPath, compatibility)
 	await writeJson(packagePath, manifest)
 	await writeJson(templatePath, template)
-	await updateCompatibilityGuide(root, compatibility)
-	await updateVersions(root, input.templateVersion, previousVersion)
+	await updateCompatibilityGuide(root)
 	await updateChangelog(root, input.templateVersion, input.summary)
 }
 
@@ -44,19 +44,14 @@ function compatibleMinorRange(version) {
 	return `>=${version} <${major}.${minor + 1}.0`
 }
 
-async function updateCompatibilityGuide(root, compatibility) {
-	const path = resolve(root, 'docs/compatibility.md')
+async function updateCompatibilityGuide(root) {
+	const path = resolve(root, 'docs/reference/compatibility.md')
 	const content = await readFile(path, 'utf8')
-	const row = `| \`${compatibility.template.releaseTag}\` | \`${compatibility.packages['create-jst']}\` | \`${compatibility.packages['@jst-stack/eslint-plugin']}\` | \`${compatibility.runtime.node}\` | npm 11, pnpm 10 |`
-	await writeFile(path, content.replace(/^\| `v[^\n]+$/mu, row))
-}
-
-async function updateVersions(root, version, previousVersion) {
-	const path = resolve(root, 'docs/versions.md')
-	const content = await readFile(path, 'utf8')
-	const current = `| \`v${version}\` | [Tagged documentation](https://github.com/jst-stack/jst/tree/v${version}/docs) | Current |`
-	const previous = `| \`v${previousVersion}\` | [Tagged documentation](https://github.com/jst-stack/jst/tree/v${previousVersion}/docs) | Historical |`
-	await writeFile(path, content.replace(/^\| `v[^\n]+\| Current \|$/mu, `${current}\n${previous}`))
+	const rendered = replaceRegion(content, 'compatibility-table', await generateCompatibilityTable(root))
+	if (rendered === null) {
+		throw new Error('docs/reference/compatibility.md carries no compatibility-table region')
+	}
+	await writeFile(path, rendered)
 }
 
 async function updateChangelog(root, version, summary) {

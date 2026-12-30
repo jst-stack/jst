@@ -1,0 +1,69 @@
+{
+	"redirects": [
+		{
+			"from": "architecture.md",
+			"to": "concepts/architecture.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "architecture-proof.md",
+			"to": "concepts/enforcement-model.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "architecture-evolution.md",
+			"to": "concepts/architecture-evolution.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "architecture-recipes.md",
+			"to": "guides/recipes.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "compatibility.md",
+			"to": "reference/compatibility.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "deployment.md",
+			"to": "operations/deployment.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "getting-started.md",
+			"to": "start/walking-skeleton.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "migrations.md",
+			"to": "operations/migrations.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "project-health.md",
+			"to": "start/project-health.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "reference.md",
+			"to": "reference/index.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "releasing.md",
+			"to": "operations/releases.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "troubleshooting.md",
+			"to": "operations/troubleshooting.md",
+			"removeAfter": "0.5.0"
+		},
+		{
+			"from": "versions.md",
+			"to": "reference/compatibility.md",
+			"removeAfter": "0.5.0"
+		}
+	]
+}

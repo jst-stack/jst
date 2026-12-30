@@ -26,19 +26,9 @@ const templateOnlyPaths = [
 	'CHANGELOG.md',
 	'CONTRIBUTING.md',
 	'SECURITY.md',
-	'docs/assets',
-	'docs/_config.yml',
-	'docs/compatibility.md',
-	'docs/index.md',
-	'docs/migrations.md',
-	'docs/project-health.md',
-	'docs/releasing.md',
-	'docs/roadmap.md',
-	'docs/sponsorship.md',
-	'docs/updates',
-	'docs/versions.md',
 	'jst.template.json',
 	'scripts/__tests__',
+	'scripts/docs',
 	'scripts/lib/template-options.mjs',
 	'scripts/prepare-compatibility-release.d.mts',
 	'scripts/prepare-compatibility-release.mjs',
@@ -102,6 +92,9 @@ function assertPackageManifest(packageJson: PackageManifest) {
 	expect(packageJson.knip?.ignore).toContain('src/shared/ui/svgIcon.component.tsx')
 	expect(packageJson.knip?.ignore).not.toContain('jst.config.ts')
 	expect(packageJson.knip?.ignoreDependencies).toContain('@typescript-eslint/utils')
+	expect(packageJson.scripts).not.toHaveProperty('check:docs')
+	expect(packageJson.scripts).not.toHaveProperty('docs:generate')
+	expect(packageJson.scripts).not.toHaveProperty('docs:projections')
 }
 
 function assertAppConfig(config: string) {
@@ -116,10 +109,14 @@ async function assertDocumentation(fixtureRoot: string) {
 	expect(readme).toContain('npm run validate')
 	expect(readme).toContain('npm run check')
 	expect(readme).toContain('npm run check:release')
-	expect(readme).toContain('docs/architecture.md')
+	expect(readme).toContain('docs/concepts/architecture.md')
 	expect(readme).toContain('skills/frontend-architecture/SKILL.md')
 	expect(await readFile(resolve(fixtureRoot, '.husky/pre-commit'), 'utf8'))
 		.toContain('npm run doctor:staged')
+	expect(await readFile(resolve(fixtureRoot, 'docs/concepts/architecture.md'), 'utf8'))
+		.toContain('# Architecture')
+	const gate = await readFile(resolve(fixtureRoot, 'scripts/gate.mjs'), 'utf8')
+	expect(gate).not.toContain('name: \'docs\'')
 }
 
 async function assertGeneratedBoundaries(fixtureRoot: string) {

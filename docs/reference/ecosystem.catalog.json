@@ -1,0 +1,71 @@
+{
+	"repositories": [
+		{
+			"repository": "jst-stack/jst",
+			"checkout": "js-template",
+			"package": null,
+			"responsibility": "Template repository that owns the documentation home, the architecture policy and the quality gates.",
+			"status": "canonical",
+			"versionSource": "jst.template.json"
+		},
+		{
+			"repository": "jst-stack/eslint-plugin-architecture",
+			"checkout": "eslint-plugin-architecture",
+			"package": "@jst-stack/eslint-plugin-architecture",
+			"responsibility": "Architecture lint rules, the policy schema and the check diagnostics.",
+			"status": "canonical",
+			"versionSource": "js-template/jst.compatibility.json",
+			"branch": "feat/001-enforceable-contracts"
+		},
+		{
+			"repository": "jst-stack/eslint-plugin-quality",
+			"checkout": "eslint-plugin-quality",
+			"package": "@jst-stack/eslint-plugin-quality",
+			"responsibility": "Source-quality lint rules for React and TypeScript code.",
+			"status": "canonical",
+			"versionSource": "js-template/jst.compatibility.json",
+			"branch": "feat/001-enforceable-contracts"
+		},
+		{
+			"repository": "jst-stack/eslint-plugin",
+			"checkout": "eslint-plugin-jst",
+			"package": "@jst-stack/eslint-plugin",
+			"responsibility": "Compatibility bundle re-exporting the architecture and quality rule sets.",
+			"status": "canonical",
+			"versionSource": "js-template/jst.compatibility.json",
+			"branch": "feat/001-enforceable-contracts"
+		},
+		{
+			"repository": "jst-stack/eslint-plugin",
+			"checkout": "eslint-plugin",
+			"package": null,
+			"responsibility": "Earlier compatibility checkout superseded by the canonical bundle checkout.",
+			"status": "stale",
+			"versionSource": "js-template/jst.compatibility.json"
+		},
+		{
+			"repository": "jst-stack/create-jst",
+			"checkout": "create-jst",
+			"package": "create-jst",
+			"responsibility": "Project initializer and migration command for generated JST projects.",
+			"status": "canonical",
+			"versionSource": "js-template/jst.compatibility.json"
+		},
+		{
+			"repository": "jst-stack/jst-mcp",
+			"checkout": "jst-mcp",
+			"package": "@jst-stack/mcp",
+			"responsibility": "Agent integration server exposing task, scaffold, recipe, section and gate tools.",
+			"status": "canonical",
+			"versionSource": "js-template/jst.compatibility.json"
+		},
+		{
+			"repository": "jst-stack/jst-showcase",
+			"checkout": "jst-showcase",
+			"package": null,
+			"responsibility": "Example application built from the template, outside the documentation contract.",
+			"status": "out-of-scope",
+			"versionSource": "js-template/jst.compatibility.json"
+		}
+	]
+}

@@ -1,0 +1,125 @@
+{
+	"schemaVersion": 1,
+	"terms": [
+		{
+			"term": "adapter",
+			"definition": "The module that owns one external effect and exposes it as a plain function the rest of the slice calls.",
+			"seeAlso": []
+		},
+		{
+			"term": "aggregate",
+			"definition": "The entity that owns a cluster of related slices and would become a bottleneck if it kept growing.",
+			"seeAlso": []
+		},
+		{
+			"term": "architecture rule",
+			"definition": "An ESLint rule from the architecture plugin that enforces a structural decision at lint time.",
+			"seeAlso": []
+		},
+		{
+			"term": "artifact",
+			"definition": "The production client and server output produced by the build task and verified by the artifact check.",
+			"seeAlso": []
+		},
+		{
+			"term": "budget",
+			"definition": "A committed numeric ceiling for payload size, rendered work or workflow complexity that the gate enforces.",
+			"seeAlso": []
+		},
+		{
+			"term": "catalog",
+			"definition": "The committed JSON record that is the single source for a class of documentation content.",
+			"seeAlso": []
+		},
+		{
+			"term": "composition root",
+			"definition": "The single module that wires implementations, adapters and side effects for the application.",
+			"seeAlso": []
+		},
+		{
+			"term": "contract",
+			"definition": "A checked agreement between two parts of the system, enforced by a rule or a gate step rather than described in prose.",
+			"seeAlso": []
+		},
+		{
+			"term": "diagnostic code",
+			"definition": "A stable dotted identifier that a check emits so the repair can be looked up without reading the checker.",
+			"seeAlso": []
+		},
+		{
+			"term": "domain model",
+			"definition": "The type a slice owns after transport shapes have been parsed and mapped away.",
+			"seeAlso": []
+		},
+		{
+			"term": "exception record",
+			"definition": "A reviewed, expiring deviation stored in the exception file so the rule keeps its meaning.",
+			"seeAlso": []
+		},
+		{
+			"term": "gate",
+			"definition": "The ordered task set that must pass before a change is accepted, split into fast, full and release sets.",
+			"seeAlso": []
+		},
+		{
+			"term": "generated region",
+			"definition": "A marked block inside a documentation page whose content is produced from a source of truth.",
+			"seeAlso": []
+		},
+		{
+			"term": "layer",
+			"definition": "One of the ordered responsibilities a slice is divided into, from model through route.",
+			"seeAlso": []
+		},
+		{
+			"term": "mapper",
+			"definition": "The function that converts a parsed transport shape into the domain model.",
+			"seeAlso": []
+		},
+		{
+			"term": "module boundary",
+			"definition": "The edge across which only the public API file may be imported.",
+			"seeAlso": []
+		},
+		{
+			"term": "policy",
+			"definition": "The declared configuration that every architecture and quality check reads instead of hardcoding defaults.",
+			"seeAlso": []
+		},
+		{
+			"term": "projection",
+			"definition": "A generated pointer page committed in a package repository that defers to the canonical catalog entry.",
+			"seeAlso": []
+		},
+		{
+			"term": "quality rule",
+			"definition": "An ESLint rule from the quality plugin that enforces component and state hygiene.",
+			"seeAlso": []
+		},
+		{
+			"term": "redirect stub",
+			"definition": "A page left at a moved path that forwards readers to the new location for one release.",
+			"seeAlso": []
+		},
+		{
+			"term": "slice",
+			"definition": "The unit of ownership: one entity, feature, module or widget with its own model, adapters and views.",
+			"seeAlso": []
+		},
+		{
+			"term": "source of truth",
+			"definition": "The single artifact a piece of documentation is generated from, read at build or check time.",
+			"seeAlso": []
+		},
+		{
+			"term": "transport shape",
+			"definition": "The payload type that arrives from the network before it is parsed and mapped.",
+			"seeAlso": []
+		},
+		{
+			"term": "view model",
+			"definition": "The module that derives view state and actions and hands them to a view as props.",
+			"seeAlso": []
+		}
+	]
+}

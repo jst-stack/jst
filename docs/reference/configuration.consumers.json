@@ -1,0 +1,873 @@
+{
+	"schemaVersion": 1,
+	"consumers": {
+		"architecture": [
+			{
+				"consumer": "architecture-1",
+				"key": "architecture",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "architecture-2",
+				"key": "architecture",
+				"module": "src/checks/workspace.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"architecture.containerFiles": [
+			{
+				"consumer": "architecture-containerFiles-1",
+				"key": "architecture.containerFiles",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"architecture.decisionDirectory": [
+			{
+				"consumer": "architecture-decisionDirectory-1",
+				"key": "architecture.decisionDirectory",
+				"module": "src/checks/workspace.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "architecture-decisionDirectory-2",
+				"key": "architecture.decisionDirectory",
+				"module": "src/lib/budgetFailures.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"architecture.packageRoots": [
+			{
+				"consumer": "architecture-packageRoots-1",
+				"key": "architecture.packageRoots",
+				"module": "src/checks/workspace.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"architecture.providerGlobs": [
+			{
+				"consumer": "architecture-providerGlobs-1",
+				"key": "architecture.providerGlobs",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"architecture.requiredDecisionHeadings": [
+			{
+				"consumer": "architecture-requiredDecisionHeadings-1",
+				"key": "architecture.requiredDecisionHeadings",
+				"module": "src/checks/workspace.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"architecture.requiredDependencies": [
+			{
+				"consumer": "architecture-requiredDependencies-1",
+				"key": "architecture.requiredDependencies",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"architecture.serviceLocatorOwners": [
+			{
+				"consumer": "architecture-serviceLocatorOwners-1",
+				"key": "architecture.serviceLocatorOwners",
+				"module": "src/rules/importContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"compositionRoot": [
+			{
+				"consumer": "compositionRoot-1",
+				"key": "compositionRoot",
+				"module": "src/rules/effectsAtBoundary.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "compositionRoot-2",
+				"key": "compositionRoot",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"compositionRoot.files": [
+			{
+				"consumer": "compositionRoot-files-1",
+				"key": "compositionRoot.files",
+				"module": "src/rules/effectsAtBoundary.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "compositionRoot-files-2",
+				"key": "compositionRoot.files",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts": [
+			{
+				"consumer": "contracts-1",
+				"key": "contracts",
+				"module": "src/checks/ssrIsolation.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-2",
+				"key": "contracts",
+				"module": "src/rules/dtoContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.accessibility": [
+			{
+				"consumer": "contracts-accessibility-1",
+				"key": "accessibility",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.accessibility.enabled": [
+			{
+				"consumer": "contracts-accessibility-enabled-1",
+				"key": "enabled",
+				"module": "src/checks/ssrIsolation.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-accessibility-enabled-2",
+				"key": "enabled",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.accessibility.scope": [
+			{
+				"consumer": "contracts-accessibility-scope-1",
+				"key": "scope",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-accessibility-scope-2",
+				"key": "scope",
+				"module": "src/checks/ssrIsolation.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.dataBoundary": [
+			{
+				"consumer": "contracts-dataBoundary-1",
+				"key": "contracts.dataBoundary",
+				"module": "src/rules/transportBoundary.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-dataBoundary-2",
+				"key": "contracts.dataBoundary",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.dataBoundary.enabled": [
+			{
+				"consumer": "contracts-dataBoundary-enabled-1",
+				"key": "enabled",
+				"module": "src/checks/ssrIsolation.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-dataBoundary-enabled-2",
+				"key": "enabled",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.dataBoundary.mapperSuffix": [
+			{
+				"consumer": "contracts-dataBoundary-mapperSuffix-1",
+				"key": "contracts.dataBoundary.mapperSuffix",
+				"module": "src/rules/transportBoundary.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-dataBoundary-mapperSuffix-2",
+				"key": "contracts.dataBoundary.mapperSuffix",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.dataBoundary.schemaImport": [
+			{
+				"consumer": "contracts-dataBoundary-schemaImport-1",
+				"key": "contracts.dataBoundary.schemaImport",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.featureEntry": [
+			{
+				"consumer": "contracts-featureEntry-1",
+				"key": "contracts.featureEntry",
+				"module": "src/rules/importContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-featureEntry-2",
+				"key": "contracts.featureEntry",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.featureEntry.enabled": [
+			{
+				"consumer": "contracts-featureEntry-enabled-1",
+				"key": "enabled",
+				"module": "src/checks/ssrIsolation.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-featureEntry-enabled-2",
+				"key": "enabled",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.featureEntry.forbiddenModules": [
+			{
+				"consumer": "contracts-featureEntry-forbiddenModules-1",
+				"key": "contracts.featureEntry.forbiddenModules",
+				"module": "src/rules/importContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-featureEntry-forbiddenModules-2",
+				"key": "contracts.featureEntry.forbiddenModules",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.ssr": [
+			{
+				"consumer": "contracts-ssr-1",
+				"key": "contracts.ssr",
+				"module": "src/checks/ssrIsolation.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-ssr-2",
+				"key": "contracts.ssr",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.ssr.enabled": [
+			{
+				"consumer": "contracts-ssr-enabled-1",
+				"key": "contracts.ssr.enabled",
+				"module": "src/checks/ssrIsolation.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-ssr-enabled-2",
+				"key": "contracts.ssr.enabled",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.suppressions": [
+			{
+				"consumer": "contracts-suppressions-1",
+				"key": "contracts.suppressions",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.suppressions.enabled": [
+			{
+				"consumer": "contracts-suppressions-enabled-1",
+				"key": "enabled",
+				"module": "src/checks/ssrIsolation.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-suppressions-enabled-2",
+				"key": "enabled",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"contracts.suppressions.file": [
+			{
+				"consumer": "contracts-suppressions-file-1",
+				"key": "contracts.suppressions.file",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "contracts-suppressions-file-2",
+				"key": "file",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"e2e": [
+			{
+				"consumer": "e2e-1",
+				"key": "e2e",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "e2e-2",
+				"key": "e2e",
+				"module": "src/lib/policyValidation.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"e2e.decision": [
+			{
+				"consumer": "e2e-decision-1",
+				"key": "e2e.decision",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "e2e-decision-2",
+				"key": "decision",
+				"module": "src/checks/workspace.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"e2e.maxSkipRatio": [
+			{
+				"consumer": "e2e-maxSkipRatio-1",
+				"key": "e2e.maxSkipRatio",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"e2e.minExecutedSmoke": [
+			{
+				"consumer": "e2e-minExecutedSmoke-1",
+				"key": "e2e.minExecutedSmoke",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"e2e.profiles": [
+			{
+				"consumer": "e2e-profiles-1",
+				"key": "e2e.profiles",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "e2e-profiles-2",
+				"key": "e2e.profiles",
+				"module": "src/lib/policyValidation.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"effects": [
+			{
+				"consumer": "effects-1",
+				"key": "effects",
+				"module": "src/rules/effectLifecycle.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "effects-2",
+				"key": "effects",
+				"module": "src/rules/effectsAtBoundary.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"effects.catalog": [
+			{
+				"consumer": "effects-catalog-1",
+				"key": "effects.catalog",
+				"module": "src/rules/effectLifecycle.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "effects-catalog-2",
+				"key": "effects.catalog",
+				"module": "src/rules/effectsAtBoundary.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"effects.constructors": [
+			{
+				"consumer": "effects-constructors-1",
+				"key": "effects.constructors",
+				"module": "src/rules/effectsAtBoundary.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "effects-constructors-2",
+				"key": "constructors",
+				"module": "src/lib/effectCatalog.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"effects.globals": [
+			{
+				"consumer": "effects-globals-1",
+				"key": "globals",
+				"module": "src/lib/effectCatalog.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"effects.packages": [
+			{
+				"consumer": "effects-packages-1",
+				"key": "effects.packages",
+				"module": "src/rules/effectsAtBoundary.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "effects-packages-2",
+				"key": "packages",
+				"module": "src/checks/budgets.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"exceptions": [
+			{
+				"consumer": "exceptions-1",
+				"key": "exceptions",
+				"module": "src/rules/disableDirective.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "exceptions-2",
+				"key": "exceptions",
+				"module": "src/rules/importContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"files": [
+			{
+				"consumer": "files-1",
+				"key": "files",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "files-2",
+				"key": "files",
+				"module": "src/checks/budgets.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"files.entrySuffixes": [
+			{
+				"consumer": "files-entrySuffixes-1",
+				"key": "files.entrySuffixes",
+				"module": "src/checks/consistency.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "files-entrySuffixes-2",
+				"key": "files.entrySuffixes",
+				"module": "src/rules/importContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"files.frameworkFiles": [
+			{
+				"consumer": "files-frameworkFiles-1",
+				"key": "files.frameworkFiles",
+				"module": "src/rules/fileContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"files.roleDirectories": [
+			{
+				"consumer": "files-roleDirectories-1",
+				"key": "files.roleDirectories",
+				"module": "src/rules/fileContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "files-roleDirectories-2",
+				"key": "files.roleDirectories",
+				"module": "src/lib/policyValidation.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"files.roles": [
+			{
+				"consumer": "files-roles-1",
+				"key": "files.roles",
+				"module": "src/rules/fileContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"files.sliceDirectories": [
+			{
+				"consumer": "files-sliceDirectories-1",
+				"key": "files.sliceDirectories",
+				"module": "src/rules/fileContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "files-sliceDirectories-2",
+				"key": "files.sliceDirectories",
+				"module": "src/lib/policyValidation.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"files.testSuffixes": [
+			{
+				"consumer": "files-testSuffixes-1",
+				"key": "files.testSuffixes",
+				"module": "src/checks/consistency.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "files-testSuffixes-2",
+				"key": "files.testSuffixes",
+				"module": "src/rules/fileContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"generator": [
+			{
+				"consumer": "generator-1",
+				"key": "generator",
+				"module": "src/lib/policyValidation.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"generator.layers": [
+			{
+				"consumer": "generator-layers-1",
+				"key": "generator.layers",
+				"module": "src/lib/policyValidation.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "generator-layers-2",
+				"key": "layers",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"generator.testDirectory": [
+			{
+				"consumer": "generator-testDirectory-1",
+				"key": "generator.testDirectory",
+				"module": "scripts/lib/slice-plan.mjs",
+				"repository": "jst-stack/jst"
+			}
+		],
+		"imports": [
+			{
+				"consumer": "imports-1",
+				"key": "imports",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "imports-2",
+				"key": "imports",
+				"module": "src/checks/consistency.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"imports.alias": [
+			{
+				"consumer": "imports-alias-1",
+				"key": "imports.alias",
+				"module": "src/checks/consistency.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "imports-alias-2",
+				"key": "imports.alias",
+				"module": "src/configs/recommended.config.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"imports.layers": [
+			{
+				"consumer": "imports-layers-1",
+				"key": "imports.layers",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "imports-layers-2",
+				"key": "imports.layers",
+				"module": "src/rules/importContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"imports.publicApiSuffix": [
+			{
+				"consumer": "imports-publicApiSuffix-1",
+				"key": "imports.publicApiSuffix",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "imports-publicApiSuffix-2",
+				"key": "imports.publicApiSuffix",
+				"module": "src/checks/consistency.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"imports.slicedLayers": [
+			{
+				"consumer": "imports-slicedLayers-1",
+				"key": "imports.slicedLayers",
+				"module": "src/rules/importContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "imports-slicedLayers-2",
+				"key": "imports.slicedLayers",
+				"module": "src/lib/policyValidation.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"imports.statePackages": [
+			{
+				"consumer": "imports-statePackages-1",
+				"key": "statePackages",
+				"module": "src/rules/importContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "imports-statePackages-2",
+				"key": "statePackages",
+				"module": "src/rules/uiContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"limits": [
+			{
+				"consumer": "limits-1",
+				"key": "limits",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "limits-2",
+				"key": "limits",
+				"module": "src/checks/budgets.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"limits.maxPublicApiExports": [
+			{
+				"consumer": "limits-maxPublicApiExports-1",
+				"key": "limits.maxPublicApiExports",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"performance": [
+			{
+				"consumer": "performance-1",
+				"key": "performance",
+				"module": "src/checks/budgets.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "performance-2",
+				"key": "performance",
+				"module": "src/lib/budgetFailures.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"performance.budgets": [
+			{
+				"consumer": "performance-budgets-1",
+				"key": "performance.budgets",
+				"module": "src/checks/budgets.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "performance-budgets-2",
+				"key": "performance.budgets",
+				"module": "src/lib/budgetFailures.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"performance.budgets.baselineFile": [
+			{
+				"consumer": "performance-budgets-baselineFile-1",
+				"key": "performance.budgets.baselineFile",
+				"module": "src/lib/policyValidation.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "performance-budgets-baselineFile-2",
+				"key": "baselineFile",
+				"module": "src/checks/budgets.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"performance.budgets.gzipCssBytes": [
+			{
+				"consumer": "performance-budgets-gzipCssBytes-1",
+				"key": "performance.budgets.gzipCssBytes",
+				"module": "src/lib/budgetFailures.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"performance.budgets.gzipJavaScriptBytes": [
+			{
+				"consumer": "performance-budgets-gzipJavaScriptBytes-1",
+				"key": "performance.budgets.gzipJavaScriptBytes",
+				"module": "src/lib/budgetFailures.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"performance.budgets.limits": [
+			{
+				"consumer": "performance-budgets-limits-1",
+				"key": "performance.budgets.limits",
+				"module": "src/lib/budgetFailures.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "performance-budgets-limits-2",
+				"key": "performance.budgets.limits",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"performance.budgets.unexpectedChunks": [
+			{
+				"consumer": "performance-budgets-unexpectedChunks-1",
+				"key": "performance.budgets.unexpectedChunks",
+				"module": "src/lib/budgetFailures.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "performance-budgets-unexpectedChunks-2",
+				"key": "performance.budgets.unexpectedChunks",
+				"module": "src/lib/policyValidation.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"sourceMaps": [
+			{
+				"consumer": "sourceMaps-1",
+				"key": "sourceMaps",
+				"module": "src/checks/artifact.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "sourceMaps-2",
+				"key": "sourceMaps",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"sourceMaps.defaultEnabled": [
+			{
+				"consumer": "sourceMaps-defaultEnabled-1",
+				"key": "sourceMaps.defaultEnabled",
+				"module": "src/checks/artifact.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "sourceMaps-defaultEnabled-2",
+				"key": "sourceMaps.defaultEnabled",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"sourceMaps.optInEnv": [
+			{
+				"consumer": "sourceMaps-optInEnv-1",
+				"key": "sourceMaps.optInEnv",
+				"module": "src/checks/artifact.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "sourceMaps-optInEnv-2",
+				"key": "sourceMaps.optInEnv",
+				"module": "src/lib/policyShapes.lib.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"styles": [
+			{
+				"consumer": "styles-1",
+				"key": "styles",
+				"module": "src/checks/consistency.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "styles-2",
+				"key": "styles",
+				"module": "src/checks/styles.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"styles.globalFiles": [
+			{
+				"consumer": "styles-globalFiles-1",
+				"key": "styles.globalFiles",
+				"module": "src/checks/styles.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"styles.moduleExtension": [
+			{
+				"consumer": "styles-moduleExtension-1",
+				"key": "styles.moduleExtension",
+				"module": "src/checks/consistency.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "styles-moduleExtension-2",
+				"key": "styles.moduleExtension",
+				"module": "src/checks/styles.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"ui": [
+			{
+				"consumer": "ui-1",
+				"key": "ui",
+				"module": "src/checks/architecture.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "ui-2",
+				"key": "ui",
+				"module": "src/checks/artifact.check.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"ui.forbiddenImportPatterns": [
+			{
+				"consumer": "ui-forbiddenImportPatterns-1",
+				"key": "ui.forbiddenImportPatterns",
+				"module": "src/configs/recommended.config.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		],
+		"ui.statePackages": [
+			{
+				"consumer": "ui-statePackages-1",
+				"key": "statePackages",
+				"module": "src/rules/importContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			},
+			{
+				"consumer": "ui-statePackages-2",
+				"key": "statePackages",
+				"module": "src/rules/uiContract.rule.mjs",
+				"repository": "jst-stack/eslint-plugin-architecture"
+			}
+		]
+	}
+}

@@ -1,0 +1,1198 @@
+{
+	"schemaVersion": 1,
+	"source": "@jst-stack/eslint-plugin-architecture/schema/jst-policy.schema.json",
+	"fields": [
+		{
+			"path": "architecture",
+			"type": "object",
+			"meaning": "Container for the repository layout the architecture checks and rules read.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"architecture-1",
+				"architecture-2"
+			]
+		},
+		{
+			"path": "architecture.containerFiles",
+			"type": "array",
+			"meaning": "Files that act as the composition container for the application.",
+			"default": [
+				"src/app/container/container.composition.ts",
+				"src/app/container/container.ts"
+			],
+			"example": "[\"src/app/container/container.ts\"]",
+			"consumers": [
+				"architecture-containerFiles-1"
+			]
+		},
+		{
+			"path": "architecture.decisionDirectory",
+			"type": "string",
+			"meaning": "Directory holding architecture decision records the workspace check validates.",
+			"default": "docs/decisions",
+			"example": "docs/decisions",
+			"consumers": [
+				"architecture-decisionDirectory-1",
+				"architecture-decisionDirectory-2"
+			]
+		},
+		{
+			"path": "architecture.packageRoots",
+			"type": "array",
+			"meaning": "Directories that contain workspace packages.",
+			"default": [
+				"packages"
+			],
+			"example": "[\"packages\"]",
+			"consumers": [
+				"architecture-packageRoots-1"
+			]
+		},
+		{
+			"path": "architecture.providerGlobs",
+			"type": "array",
+			"meaning": "Glob patterns of dependency-injection provider modules.",
+			"default": [
+				"../../entities/**/*.provider.ts",
+				"../../features/**/*.provider.ts",
+				"../../modules/**/*.provider.ts",
+				"../../shared/**/*.provider.ts"
+			],
+			"example": "[\"../../entities/**/*.provider.ts\"]",
+			"consumers": [
+				"architecture-providerGlobs-1"
+			]
+		},
+		{
+			"path": "architecture.requiredDecisionHeadings",
+			"type": "array",
+			"meaning": "Headings every architecture decision record must carry.",
+			"default": [
+				"Context",
+				"Decision",
+				"Consequences",
+				"Revisit when",
+				"Rollback"
+			],
+			"example": "[\"Context\",\"Decision\",\"Consequences\",\"Revisit when\",\"Rollback\"]",
+			"consumers": [
+				"architecture-requiredDecisionHeadings-1"
+			]
+		},
+		{
+			"path": "architecture.requiredDependencies",
+			"type": "array",
+			"meaning": "Packages every application must depend on.",
+			"default": [
+				"@needle-di/core"
+			],
+			"example": "[\"@needle-di/core\"]",
+			"consumers": [
+				"architecture-requiredDependencies-1"
+			]
+		},
+		{
+			"path": "architecture.serviceLocatorOwners",
+			"type": "array",
+			"meaning": "Layers allowed to import a service locator.",
+			"default": [
+				"app",
+				"pages"
+			],
+			"example": "[\"app\",\"pages\"]",
+			"consumers": [
+				"architecture-serviceLocatorOwners-1"
+			]
+		},
+		{
+			"path": "compositionRoot",
+			"type": "object",
+			"meaning": "Container for the files allowed to assemble dependencies.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"compositionRoot-1",
+				"compositionRoot-2"
+			]
+		},
+		{
+			"path": "compositionRoot.files",
+			"type": "array",
+			"meaning": "Files treated as the composition root by the architecture rules.",
+			"default": [
+				"src/app/container/container.composition.ts",
+				"src/app/container/container.ts",
+				"src/entry.client.tsx",
+				"src/entry.server.tsx",
+				"src/root.tsx"
+			],
+			"example": "[\"src/app/container/container.ts\"]",
+			"consumers": [
+				"compositionRoot-files-1",
+				"compositionRoot-files-2"
+			]
+		},
+		{
+			"path": "contracts",
+			"type": "object",
+			"meaning": "Container for the architecture contracts enforced as lint rules.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"contracts-1",
+				"contracts-2"
+			]
+		},
+		{
+			"path": "contracts.accessibility",
+			"type": "object",
+			"meaning": "Accessibility contract settings for interactive UI constructs.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"contracts-accessibility-1"
+			]
+		},
+		{
+			"path": "contracts.accessibility.enabled",
+			"type": "unknown",
+			"meaning": "Turns the accessibility contract on; it is mandatory and cannot be disabled.",
+			"default": true,
+			"example": "true",
+			"consumers": [
+				"contracts-accessibility-enabled-1",
+				"contracts-accessibility-enabled-2"
+			]
+		},
+		{
+			"path": "contracts.accessibility.scope",
+			"type": "string",
+			"meaning": "Rule family the accessibility contract applies to.",
+			"default": "modal-dialog",
+			"example": "\"modal-dialog\"",
+			"consumers": [
+				"contracts-accessibility-scope-1",
+				"contracts-accessibility-scope-2"
+			]
+		},
+		{
+			"path": "contracts.dataBoundary",
+			"type": "object",
+			"meaning": "Data-boundary contract settings for transport shapes and mappers.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"contracts-dataBoundary-1",
+				"contracts-dataBoundary-2"
+			]
+		},
+		{
+			"path": "contracts.dataBoundary.enabled",
+			"type": "unknown",
+			"meaning": "Turns the data-boundary contract on; it is mandatory and cannot be disabled.",
+			"default": true,
+			"example": "true",
+			"consumers": [
+				"contracts-dataBoundary-enabled-1",
+				"contracts-dataBoundary-enabled-2"
+			]
+		},
+		{
+			"path": "contracts.dataBoundary.mapperSuffix",
+			"type": "string",
+			"meaning": "Filename suffix that marks a transport-to-domain mapper.",
+			"default": ".mapper",
+			"example": "\".mapper\"",
+			"consumers": [
+				"contracts-dataBoundary-mapperSuffix-1",
+				"contracts-dataBoundary-mapperSuffix-2"
+			]
+		},
+		{
+			"path": "contracts.dataBoundary.schemaImport",
+			"type": "string",
+			"meaning": "Schema library the data-boundary contract expects transport shapes to use.",
+			"default": "zod",
+			"example": "\"zod\"",
+			"consumers": [
+				"contracts-dataBoundary-schemaImport-1"
+			]
+		},
+		{
+			"path": "contracts.featureEntry",
+			"type": "object",
+			"meaning": "Feature-entry contract settings for the public entry of a slice.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"contracts-featureEntry-1",
+				"contracts-featureEntry-2"
+			]
+		},
+		{
+			"path": "contracts.featureEntry.enabled",
+			"type": "unknown",
+			"meaning": "Turns the feature-entry contract on; it is mandatory and cannot be disabled.",
+			"default": true,
+			"example": "true",
+			"consumers": [
+				"contracts-featureEntry-enabled-1",
+				"contracts-featureEntry-enabled-2"
+			]
+		},
+		{
+			"path": "contracts.featureEntry.forbiddenModules",
+			"type": "array",
+			"meaning": "Modules a feature entry may not import.",
+			"default": [
+				"@/shared/api",
+				"@/shared/cache"
+			],
+			"example": "[\"@/shared/api\"]",
+			"consumers": [
+				"contracts-featureEntry-forbiddenModules-1",
+				"contracts-featureEntry-forbiddenModules-2"
+			]
+		},
+		{
+			"path": "contracts.ssr",
+			"type": "object",
+			"meaning": "Server-rendering contract settings.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"contracts-ssr-1",
+				"contracts-ssr-2"
+			]
+		},
+		{
+			"path": "contracts.ssr.enabled",
+			"type": "boolean",
+			"meaning": "Turns the server-rendering isolation contract on.",
+			"default": false,
+			"example": "false",
+			"consumers": [
+				"contracts-ssr-enabled-1",
+				"contracts-ssr-enabled-2"
+			]
+		},
+		{
+			"path": "contracts.suppressions",
+			"type": "object",
+			"meaning": "Suppression contract settings for exception records.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"contracts-suppressions-1"
+			]
+		},
+		{
+			"path": "contracts.suppressions.enabled",
+			"type": "unknown",
+			"meaning": "Turns the suppression contract on; it is mandatory and cannot be disabled.",
+			"default": true,
+			"example": "true",
+			"consumers": [
+				"contracts-suppressions-enabled-1",
+				"contracts-suppressions-enabled-2"
+			]
+		},
+		{
+			"path": "contracts.suppressions.file",
+			"type": "string",
+			"meaning": "Exception record file the suppression contract reads.",
+			"default": "jst-exceptions.json",
+			"example": "\"jst-exceptions.json\"",
+			"consumers": [
+				"contracts-suppressions-file-1",
+				"contracts-suppressions-file-2"
+			]
+		},
+		{
+			"path": "e2e",
+			"type": "object",
+			"meaning": "Container for the end-to-end gate thresholds and profiles.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"e2e-1",
+				"e2e-2"
+			]
+		},
+		{
+			"path": "e2e.decision",
+			"type": "string/null",
+			"meaning": "Recorded reason for relaxing an end-to-end threshold; null when the committed thresholds stand.",
+			"default": null,
+			"example": "null",
+			"consumers": [
+				"e2e-decision-1",
+				"e2e-decision-2"
+			]
+		},
+		{
+			"path": "e2e.maxSkipRatio",
+			"type": "number",
+			"meaning": "Highest share of skipped end-to-end tests the gate tolerates.",
+			"default": 0.1,
+			"example": "0.1",
+			"consumers": [
+				"e2e-maxSkipRatio-1"
+			]
+		},
+		{
+			"path": "e2e.minExecutedSmoke",
+			"type": "integer",
+			"meaning": "Smallest number of smoke tests the gate requires to actually execute.",
+			"default": 5,
+			"example": "5",
+			"consumers": [
+				"e2e-minExecutedSmoke-1"
+			]
+		},
+		{
+			"path": "e2e.profiles",
+			"type": "object",
+			"meaning": "Container for the enabled state of each end-to-end profile.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"e2e-profiles-1",
+				"e2e-profiles-2"
+			]
+		},
+		{
+			"path": "effects",
+			"type": "object",
+			"meaning": "Container for the effect catalog the effect-lifecycle rules read.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"effects-1",
+				"effects-2"
+			]
+		},
+		{
+			"path": "effects.catalog",
+			"type": "array",
+			"meaning": "Effect catalog entries that pair an acquisition with its release.",
+			"default": [
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "method",
+					"name": "addEventListener",
+					"acquisition": "addEventListener",
+					"object": "target",
+					"release": "removeEventListener"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "method",
+					"name": "URL.createObjectURL",
+					"acquisition": "createObjectURL",
+					"object": "URL",
+					"release": "revokeObjectURL"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "requestAnimationFrame",
+					"acquisition": "requestAnimationFrame",
+					"release": "cancelAnimationFrame"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "setInterval",
+					"acquisition": "setInterval",
+					"release": "clearInterval"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "setTimeout",
+					"acquisition": "setTimeout",
+					"release": "clearTimeout"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "constructor",
+					"name": "BroadcastChannel"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "constructor",
+					"name": "Blob"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "constructor",
+					"name": "EventSource"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "constructor",
+					"name": "FileReader"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "constructor",
+					"name": "MutationObserver"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "constructor",
+					"name": "ResizeObserver"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "constructor",
+					"name": "WebSocket"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "constructor",
+					"name": "Worker"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "caches"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "document"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "document.cookie"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "fetch"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "firebase"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "indexedDB"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "localStorage"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "matchMedia"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "navigator.sendBeacon"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "sessionStorage"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "supabase"
+				},
+				{
+					"allowedRoles": [
+						"adapter",
+						"composition",
+						"gateway",
+						"persister",
+						"repository"
+					],
+					"kind": "global",
+					"name": "window"
+				}
+			],
+			"example": "[{\"name\": \"addEventListener\", \"kind\": \"method\", \"allowedRoles\": [\"adapter\"]}]",
+			"consumers": [
+				"effects-catalog-1",
+				"effects-catalog-2"
+			]
+		},
+		{
+			"path": "effects.constructors",
+			"type": "array",
+			"meaning": "Constructors treated as effects that need a release.",
+			"default": [
+				"Blob",
+				"BroadcastChannel",
+				"EventSource",
+				"FileReader",
+				"MutationObserver",
+				"ResizeObserver",
+				"WebSocket",
+				"Worker"
+			],
+			"example": "[\"Blob\",\"WebSocket\"]",
+			"consumers": [
+				"effects-constructors-1",
+				"effects-constructors-2"
+			]
+		},
+		{
+			"path": "effects.globals",
+			"type": "array",
+			"meaning": "Global bindings treated as effects that need a release.",
+			"default": [
+				"URL",
+				"caches",
+				"document",
+				"fetch",
+				"firebase",
+				"indexedDB",
+				"localStorage",
+				"matchMedia",
+				"navigator",
+				"requestAnimationFrame",
+				"sessionStorage",
+				"setInterval",
+				"setTimeout",
+				"supabase",
+				"window"
+			],
+			"example": "[\"fetch\",\"window\"]",
+			"consumers": [
+				"effects-globals-1"
+			]
+		},
+		{
+			"path": "effects.packages",
+			"type": "array",
+			"meaning": "Packages whose imports are treated as effects.",
+			"default": [
+				"@apollo/client",
+				"@firebase/",
+				"@supabase/",
+				"axios",
+				"firebase",
+				"graphql-request",
+				"ky",
+				"urql",
+				"wretch"
+			],
+			"example": "[\"axios\",\"ky\"]",
+			"consumers": [
+				"effects-packages-1",
+				"effects-packages-2"
+			]
+		},
+		{
+			"path": "exceptions",
+			"type": "array",
+			"meaning": "Exception records that switch named rules off for matching files with a reason and an expiry.",
+			"default": [],
+			"example": "[{ \"files\": [\"src/features/**\"], \"reason\": \"legacy slice\", \"rules\": [\"jst/import-contract\"], \"expires\": \"2026-12-31\" }]",
+			"consumers": [
+				"exceptions-1",
+				"exceptions-2"
+			]
+		},
+		{
+			"path": "files",
+			"type": "object",
+			"meaning": "Container for the file-role conventions the file-contract rule reads.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"files-1",
+				"files-2"
+			]
+		},
+		{
+			"path": "files.entrySuffixes",
+			"type": "array",
+			"meaning": "Filename suffixes that mark a slice entry.",
+			"default": [
+				".entry.ts",
+				".entry.tsx"
+			],
+			"example": "[\".entry.ts\"]",
+			"consumers": [
+				"files-entrySuffixes-1",
+				"files-entrySuffixes-2"
+			]
+		},
+		{
+			"path": "files.frameworkFiles",
+			"type": "array",
+			"meaning": "Framework-owned files excluded from the file-role conventions.",
+			"default": [
+				"src/entry.client.tsx",
+				"src/entry.server.tsx",
+				"src/root.tsx",
+				"src/routes.ts",
+				"src/vite-env.d.ts"
+			],
+			"example": "[\"src/root.tsx\"]",
+			"consumers": [
+				"files-frameworkFiles-1"
+			]
+		},
+		{
+			"path": "files.roleDirectories",
+			"type": "object",
+			"meaning": "Directory name per file role.",
+			"default": null,
+			"example": "{ \"model\": \"model\", \"repository\": \"data\" }",
+			"consumers": [
+				"files-roleDirectories-1",
+				"files-roleDirectories-2"
+			]
+		},
+		{
+			"path": "files.roles",
+			"type": "array",
+			"meaning": "Recognized file roles in the repository.",
+			"default": [
+				"action",
+				"adapter",
+				"builder",
+				"check",
+				"component",
+				"composition",
+				"config",
+				"context",
+				"dto",
+				"entry",
+				"factory",
+				"gateway",
+				"handler",
+				"hook",
+				"injector",
+				"invalidate",
+				"lib",
+				"mapper",
+				"model",
+				"page",
+				"parser",
+				"persister",
+				"policy",
+				"provider",
+				"public",
+				"repository",
+				"rule",
+				"schema",
+				"service",
+				"store",
+				"types",
+				"util",
+				"viewModel"
+			],
+			"example": "[\"adapter\",\"component\",\"model\",\"repository\"]",
+			"consumers": [
+				"files-roles-1"
+			]
+		},
+		{
+			"path": "files.sliceDirectories",
+			"type": "object",
+			"meaning": "Directory name per slice layer.",
+			"default": null,
+			"example": "{ \"entities\": \"entities\", \"features\": \"features\" }",
+			"consumers": [
+				"files-sliceDirectories-1",
+				"files-sliceDirectories-2"
+			]
+		},
+		{
+			"path": "files.testSuffixes",
+			"type": "array",
+			"meaning": "Filename suffixes that mark a test file.",
+			"default": [
+				"test"
+			],
+			"example": "[\"test\"]",
+			"consumers": [
+				"files-testSuffixes-1",
+				"files-testSuffixes-2"
+			]
+		},
+		{
+			"path": "generator",
+			"type": "object",
+			"meaning": "Container for the slice generator settings.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"generator-1"
+			]
+		},
+		{
+			"path": "generator.layers",
+			"type": "object",
+			"meaning": "Slice layer produced for each construct kind.",
+			"default": null,
+			"example": "{ \"feature\": \"features\", \"entity\": \"entities\" }",
+			"consumers": [
+				"generator-layers-1",
+				"generator-layers-2"
+			]
+		},
+		{
+			"path": "generator.testDirectory",
+			"type": "string",
+			"meaning": "Directory where the generator writes tests.",
+			"default": "__tests__",
+			"example": "\"__tests__\"",
+			"consumers": [
+				"generator-testDirectory-1"
+			]
+		},
+		{
+			"path": "imports",
+			"type": "object",
+			"meaning": "Container for the import conventions the import-contract rule reads.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"imports-1",
+				"imports-2"
+			]
+		},
+		{
+			"path": "imports.alias",
+			"type": "string",
+			"meaning": "Path alias that points at the source root.",
+			"default": "@/",
+			"example": "\"@/\"",
+			"consumers": [
+				"imports-alias-1",
+				"imports-alias-2"
+			]
+		},
+		{
+			"path": "imports.layers",
+			"type": "object",
+			"meaning": "Allowed import targets per layer.",
+			"default": null,
+			"example": "{ \"app\": [\"pages\", \"widgets\"], \"features\": [\"entities\", \"shared\"] }",
+			"consumers": [
+				"imports-layers-1",
+				"imports-layers-2"
+			]
+		},
+		{
+			"path": "imports.publicApiSuffix",
+			"type": "string",
+			"meaning": "Filename suffix that marks the public API of a slice.",
+			"default": ".public",
+			"example": "\".public\"",
+			"consumers": [
+				"imports-publicApiSuffix-1",
+				"imports-publicApiSuffix-2"
+			]
+		},
+		{
+			"path": "imports.slicedLayers",
+			"type": "array",
+			"meaning": "Layers organized as slices.",
+			"default": [
+				"pages",
+				"modules",
+				"widgets",
+				"features",
+				"entities"
+			],
+			"example": "[\"pages\",\"features\",\"entities\"]",
+			"consumers": [
+				"imports-slicedLayers-1",
+				"imports-slicedLayers-2"
+			]
+		},
+		{
+			"path": "imports.statePackages",
+			"type": "array",
+			"meaning": "State-management packages treated as shared state.",
+			"default": [
+				"@reatom/",
+				"@reduxjs/",
+				"@tanstack/react-query",
+				"effector",
+				"jotai",
+				"mobx",
+				"redux",
+				"zustand"
+			],
+			"example": "[\"@reduxjs/\"]",
+			"consumers": [
+				"imports-statePackages-1",
+				"imports-statePackages-2"
+			]
+		},
+		{
+			"path": "limits",
+			"type": "object",
+			"meaning": "Container for size limits enforced by the architecture rules.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"limits-1",
+				"limits-2"
+			]
+		},
+		{
+			"path": "limits.maxPublicApiExports",
+			"type": "integer",
+			"meaning": "Largest number of exports the public API of a slice may carry.",
+			"default": 30,
+			"example": "30",
+			"consumers": [
+				"limits-maxPublicApiExports-1"
+			]
+		},
+		{
+			"path": "performance",
+			"type": "object",
+			"meaning": "Container for the performance-budget settings.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"performance-1",
+				"performance-2"
+			]
+		},
+		{
+			"path": "performance.budgets",
+			"type": "object",
+			"meaning": "Container for the bundle-size budgets the budgets check enforces.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"performance-budgets-1",
+				"performance-budgets-2"
+			]
+		},
+		{
+			"path": "performance.budgets.baselineFile",
+			"type": "string",
+			"meaning": "Baseline file the budgets check compares against.",
+			"default": ".jst/budgets.baseline.json",
+			"example": "\".jst/budgets.baseline.json\"",
+			"consumers": [
+				"performance-budgets-baselineFile-1",
+				"performance-budgets-baselineFile-2"
+			]
+		},
+		{
+			"path": "performance.budgets.gzipCssBytes",
+			"type": "integer",
+			"meaning": "Largest gzip-compressed CSS payload in bytes.",
+			"default": 50000,
+			"example": "50000",
+			"consumers": [
+				"performance-budgets-gzipCssBytes-1"
+			]
+		},
+		{
+			"path": "performance.budgets.gzipJavaScriptBytes",
+			"type": "integer",
+			"meaning": "Largest gzip-compressed JavaScript payload in bytes.",
+			"default": 250000,
+			"example": "250000",
+			"consumers": [
+				"performance-budgets-gzipJavaScriptBytes-1"
+			]
+		},
+		{
+			"path": "performance.budgets.limits",
+			"type": "object",
+			"meaning": "Per-metric budget limits with their recorded decisions.",
+			"default": null,
+			"example": "{ \"initialJs\": { \"value\": 250000 } }",
+			"consumers": [
+				"performance-budgets-limits-1",
+				"performance-budgets-limits-2"
+			]
+		},
+		{
+			"path": "performance.budgets.unexpectedChunks",
+			"type": "array",
+			"meaning": "Chunk names the budgets check treats as unexpected.",
+			"default": [],
+			"example": "[]",
+			"consumers": [
+				"performance-budgets-unexpectedChunks-1",
+				"performance-budgets-unexpectedChunks-2"
+			]
+		},
+		{
+			"path": "sourceMaps",
+			"type": "object",
+			"meaning": "Container for the source-map policy of deployed builds.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"sourceMaps-1",
+				"sourceMaps-2"
+			]
+		},
+		{
+			"path": "sourceMaps.defaultEnabled",
+			"type": "boolean",
+			"meaning": "Publishes source maps by default when true.",
+			"default": false,
+			"example": "false",
+			"consumers": [
+				"sourceMaps-defaultEnabled-1",
+				"sourceMaps-defaultEnabled-2"
+			]
+		},
+		{
+			"path": "sourceMaps.optInEnv",
+			"type": "string",
+			"meaning": "Environment variable that opts a build into source maps.",
+			"default": "JST_SOURCEMAP",
+			"example": "\"JST_SOURCEMAP\"",
+			"consumers": [
+				"sourceMaps-optInEnv-1",
+				"sourceMaps-optInEnv-2"
+			]
+		},
+		{
+			"path": "styles",
+			"type": "object",
+			"meaning": "Container for the styling conventions the styles check reads.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"styles-1",
+				"styles-2"
+			]
+		},
+		{
+			"path": "styles.globalFiles",
+			"type": "array",
+			"meaning": "Stylesheets treated as global.",
+			"default": [
+				"index.css"
+			],
+			"example": "[\"index.css\"]",
+			"consumers": [
+				"styles-globalFiles-1"
+			]
+		},
+		{
+			"path": "styles.moduleExtension",
+			"type": "enum",
+			"meaning": "Stylesheet extension used for CSS modules.",
+			"default": "css",
+			"example": "\"css\"",
+			"consumers": [
+				"styles-moduleExtension-1",
+				"styles-moduleExtension-2"
+			]
+		},
+		{
+			"path": "ui",
+			"type": "object",
+			"meaning": "Container for the UI-boundary settings the ui-contract rule reads.",
+			"default": null,
+			"example": "{}",
+			"consumers": [
+				"ui-1",
+				"ui-2"
+			]
+		},
+		{
+			"path": "ui.forbiddenImportPatterns",
+			"type": "array",
+			"meaning": "Import patterns a UI file may not use.",
+			"default": [
+				"{alias}app/**",
+				"**/*.injector",
+				"**/*.store",
+				"**/data/**",
+				"**/repository/**",
+				"**/services/**"
+			],
+			"example": "[\"{alias}app/**\",\"**/*.store\"]",
+			"consumers": [
+				"ui-forbiddenImportPatterns-1"
+			]
+		},
+		{
+			"path": "ui.statePackages",
+			"type": "array",
+			"meaning": "State-management packages a UI file may not import.",
+			"default": [
+				"@apollo/client",
+				"@reduxjs/",
+				"@reatom/",
+				"@tanstack/react-query",
+				"effector",
+				"jotai",
+				"mobx",
+				"redux",
+				"zustand"
+			],
+			"example": "[\"@reduxjs/\"]",
+			"consumers": [
+				"ui-statePackages-1",
+				"ui-statePackages-2"
+			]
+		}
+	]
+}

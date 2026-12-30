@@ -11,6 +11,7 @@ const GATE_STEPS = [
 	{ name: 'dead-code', script: 'knip', fast: true },
 	{ name: 'consistency', script: 'check:policy', fast: true },
 	{ name: 'projects', script: 'check:projects', fast: true },
+	{ name: 'docs', script: 'check:docs', fast: true },
 	{ name: 'build', script: 'build' },
 	{ name: 'budgets', script: 'lint:budgets' },
 	{ name: 'artifact', script: 'lint:artifact' },

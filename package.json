@@ -17,11 +17,14 @@
 		"lint:architecture": "jst-lint architecture",
 		"lint:budgets": "jst-lint budgets",
 		"lint:artifact": "jst-lint artifact",
+		"check:docs": "node scripts/docs/cli.mjs check",
 		"check:policy": "jst-lint consistency",
 		"check:projects": "node scripts/check-workspaces.mjs",
 		"lint:fix": "eslint . --cache --cache-strategy content --fix && npm run lint:styles:fix",
 		"lint:styles": "jst-lint styles && stylelint \"src/**/*.{css,scss}\"",
 		"lint:styles:fix": "stylelint \"src/**/*.{css,scss}\" --fix && jst-lint styles",
+		"docs:generate": "node scripts/docs/cli.mjs generate",
+		"docs:projections": "node scripts/docs/cli.mjs generate --projections",
 		"doctor": "react-doctor . --blocking warning --no-supply-chain --no-telemetry --yes",
 		"doctor:staged": "node scripts/react-doctor-staged.mjs",
 		"audit:production": "npm audit --omit=dev --audit-level=high",
@@ -109,10 +112,14 @@
 			"@typescript-eslint/utils"
 		],
 		"ignore": [
+			"scripts/docs/__fixtures__/**",
 			"scripts/prepare-compatibility-release.d.mts",
 			"src/shared/lib/react.lib.ts",
 			"src/shared/ui/svgIcon.component.tsx",
 			"scripts/verify-release-tag.d.mts"
+		],
+		"entry": [
+			"scripts/__tests__/**/*.test.ts"
 		]
 	},
 	"lint-staged": {

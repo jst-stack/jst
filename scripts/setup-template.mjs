@@ -14,19 +14,9 @@ const templateOnlyPaths = [
 	'CHANGELOG.md',
 	'CONTRIBUTING.md',
 	'SECURITY.md',
-	'docs/assets',
-	'docs/_config.yml',
-	'docs/compatibility.md',
-	'docs/index.md',
-	'docs/migrations.md',
-	'docs/project-health.md',
-	'docs/releasing.md',
-	'docs/roadmap.md',
-	'docs/sponsorship.md',
-	'docs/updates',
-	'docs/versions.md',
 	'jst.template.json',
 	'scripts/__tests__',
+	'scripts/docs',
 	'scripts/lib/template-options.mjs',
 	'scripts/prepare-compatibility-release.d.mts',
 	'scripts/prepare-compatibility-release.mjs',
@@ -83,7 +73,14 @@ async function setupProject(options) {
 	await updatePackageJson(options)
 	await updatePackageLock(options)
 	await writeReadme(options)
+	await removeDocsGateStep()
 	await rm(resolve(root, 'scripts/setup-template.mjs'), { force: true })
+}
+
+async function removeDocsGateStep() {
+	const gatePath = resolve(root, 'scripts/gate.mjs')
+	const gate = await readFile(gatePath, 'utf8')
+	await writeFile(gatePath, gate.replace('\t{ name: \'docs\', script: \'check:docs\', fast: true },\n', ''))
 }
 
 async function writeAppConfig(options) {
@@ -113,10 +110,13 @@ async function updatePackageJson(options) {
 			Object.entries(packageJson.devDependencies).sort(([left], [right]) => left.localeCompare(right)),
 		)
 	}
+	delete packageJson.scripts['check:docs']
+	delete packageJson.scripts['docs:generate']
+	delete packageJson.scripts['docs:projections']
 	delete packageJson.scripts['template:setup']
 	packageJson.knip = {
 		...packageJson.knip,
-		ignore: ['src/shared/lib/react.lib.ts', 'src/shared/ui/svgIcon.component.tsx'],
+		ignore: [...(packageJson.knip?.ignore ?? []).filter(entry => entry !== 'scripts/docs/__fixtures__/**'), 'src/shared/lib/react.lib.ts', 'src/shared/ui/svgIcon.component.tsx'],
 	}
 
 	await writeJson(packageJsonPath, packageJson)
@@ -222,7 +222,7 @@ Use \`--stateful\` when the workflow needs a Reatom view model. Use \`entity\` f
 
 ## Architecture
 
-Routes are discovered from \`src/pages\`. Read \`docs/architecture.md\` before adding a non-trivial vertical slice. It explains dependency direction, public APIs, DI, state, tests, and file contracts.
+Routes are discovered from \`src/pages\`. Read \`docs/concepts/architecture.md\` before adding a non-trivial vertical slice. It explains dependency direction, public APIs, DI, state, tests, and file contracts.
 
 Generate additional slices with \`npm run create:slice -- <entity|feature|module|widget> <lowerCamelName>\`. Extract a proven boundary with \`npm run create:package -- <lowerCamelName>\` only when reuse, ownership, build, or release pressure is real.
 

@@ -1,0 +1,78 @@
+{
+	"schemaVersion": 1,
+	"source": "skills/frontend-architecture/SKILL.md",
+	"rules": [
+		{
+			"id": "model-pure",
+			"statement": "Keep the model layer free of framework and runtime imports.",
+			"pages": [
+				"concepts/ownership.md",
+				"concepts/di-boundary.md",
+				"reference/skill.md"
+			]
+		},
+		{
+			"id": "adapter-owns-effect",
+			"statement": "Keep every browser and network effect inside an adapter.",
+			"pages": [
+				"concepts/effects.md",
+				"guides/testing.md",
+				"reference/skill.md"
+			]
+		},
+		{
+			"id": "view-receives-props",
+			"statement": "Pass state and actions into views through props.",
+			"pages": [
+				"concepts/ownership.md",
+				"concepts/di-boundary.md",
+				"reference/skill.md"
+			]
+		},
+		{
+			"id": "single-composition-root",
+			"statement": "Wire implementations in one composition root.",
+			"pages": [
+				"concepts/effects.md",
+				"guides/testing.md",
+				"reference/skill.md"
+			]
+		},
+		{
+			"id": "repository-parses",
+			"statement": "Parse transport payloads in the repository before returning the domain model.",
+			"pages": [
+				"concepts/ownership.md",
+				"concepts/di-boundary.md",
+				"reference/skill.md"
+			]
+		},
+		{
+			"id": "test-at-layer",
+			"statement": "Test each layer at its own boundary.",
+			"pages": [
+				"concepts/effects.md",
+				"guides/testing.md",
+				"reference/skill.md"
+			]
+		},
+		{
+			"id": "exception-record",
+			"statement": "Record reviewed deviations in the exception file, never inline.",
+			"pages": [
+				"concepts/ownership.md",
+				"concepts/di-boundary.md",
+				"reference/skill.md"
+			]
+		},
+		{
+			"id": "generated-regions",
+			"statement": "Commit generated documentation regions and verify them in the fast gate.",
+			"pages": [
+				"concepts/effects.md",
+				"guides/testing.md",
+				"reference/skill.md"
+			]
+		}
+	]
+}

@@ -1,10 +1,10 @@
-# Migrations
+---
+title: Migrations
+audience: redirect
+to: operations/migrations.md
+removeAfter: 0.5.0
+---
 
-Run migrations only from a clean Git working tree. Preview the exact files first:
+<meta http-equiv="refresh" content="0; url=operations/migrations.md">
 
-```bash
-npx --package=create-jst jst migrate --from 0.3.0 --to 0.4.0 --dry-run
-npx --package=create-jst jst migrate --from 0.3.0 --to 0.4.0
-```
-
-The migration command rejects unsupported version paths and customized source shapes before mutation. It runs the project quality gate after writing and restores every touched file if verification fails. Product/business code is never rewritten heuristically.
+This page moved to [operations/migrations.md](operations/migrations.md).

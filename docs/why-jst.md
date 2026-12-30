@@ -1,3 +1,8 @@
+---
+title: Why JST
+audience: start
+---
+
 # Why JST
 
 JST is for React products where several developers or coding agents must produce code with predictable ownership. It converts architecture conventions into editor, commit, CI, migration, and release checks.

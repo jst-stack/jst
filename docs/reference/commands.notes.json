@@ -1,0 +1,242 @@
+{
+	"audit:development": {
+		"purpose": "Audit development dependencies against the committed advisory baseline.",
+		"when": "Check whether a development advisory needs an upgrade.",
+		"mode": "local",
+		"mutates": false
+	},
+	"audit:development:sync": {
+		"purpose": "Rewrite the development advisory baseline from the current audit output.",
+		"when": "Record a reviewed development advisory decision.",
+		"mode": "local",
+		"mutates": true
+	},
+	"audit:production": {
+		"purpose": "Audit production dependencies at high severity or above.",
+		"when": "Verify the production dependency tree before release.",
+		"mode": "local",
+		"mutates": false
+	},
+	"build": {
+		"purpose": "Type check and produce the production client and server build.",
+		"when": "Verify the production build before release or deployment.",
+		"mode": "full",
+		"mutates": true
+	},
+	"check": {
+		"purpose": "Run the gate over the selected step set.",
+		"when": "Verify the fast gate or the full gate depending on the flags.",
+		"mode": "local",
+		"mutates": false
+	},
+	"check:docs": {
+		"purpose": "Run the documentation check over the documentation tree.",
+		"when": "Verify that documentation regions, links and catalog coverage agree with their sources.",
+		"mode": "fast",
+		"mutates": false
+	},
+	"check:policy": {
+		"purpose": "Run the policy consistency check.",
+		"when": "Verify that the effective policy matches the declared policy and that no consumer hardcodes a default.",
+		"mode": "fast",
+		"mutates": false
+	},
+	"check:projects": {
+		"purpose": "Run the workspace check over every declared package root.",
+		"when": "Verify workspace manifests, dependencies and decision records.",
+		"mode": "fast",
+		"mutates": false
+	},
+	"check:release": {
+		"purpose": "Run the release gate and the production audit.",
+		"when": "Verify the repository before tagging a release.",
+		"mode": "local",
+		"mutates": false
+	},
+	"check:workspaces": {
+		"purpose": "Run the workspace check directly.",
+		"when": "Reproduce the workspace check outside the gate.",
+		"mode": "local",
+		"mutates": false
+	},
+	"create:package": {
+		"purpose": "Scaffold a new workspace package.",
+		"when": "Add a package under a declared package root.",
+		"mode": "local",
+		"mutates": true
+	},
+	"create:slice": {
+		"purpose": "Scaffold a slice of the requested kind.",
+		"when": "Create a new entity, feature, module or widget with its test.",
+		"mode": "local",
+		"mutates": true
+	},
+	"dev": {
+		"purpose": "Start the development server with hot reload.",
+		"when": "Develop a feature locally and see changes immediately.",
+		"mode": "local",
+		"mutates": false
+	},
+	"docs:generate": {
+		"purpose": "Regenerate every generated documentation region from its source of truth.",
+		"when": "After changing a rule, a policy field, a task or any other source a page is generated from.",
+		"mode": "local",
+		"mutates": true
+	},
+	"docs:projections": {
+		"purpose": "Regenerate the committed pointer pages in the canonical package repositories.",
+		"when": "After the rule catalog changes and the package checkouts are clean.",
+		"mode": "local",
+		"mutates": true
+	},
+	"doctor": {
+		"purpose": "Run React Doctor at blocking warning severity.",
+		"when": "Verify React guidelines after changing components.",
+		"mode": "fast",
+		"mutates": false
+	},
+	"doctor:staged": {
+		"purpose": "Run React Doctor over the staged files only.",
+		"when": "Verify only the files staged for commit.",
+		"mode": "local",
+		"mutates": false
+	},
+	"jst:mcp": {
+		"purpose": "Start the agent integration server for this repository.",
+		"when": "Connect an agent client to the project.",
+		"mode": "local",
+		"mutates": false
+	},
+	"knip": {
+		"purpose": "Report unused files, exports, types and unwired slices.",
+		"when": "Verify that a change left no dead code behind.",
+		"mode": "fast",
+		"mutates": false
+	},
+	"lint": {
+		"purpose": "Run ESLint with zero tolerated warnings plus the style and architecture lint checks.",
+		"when": "Verify code style, quality rules and architecture boundaries after a change.",
+		"mode": "fast",
+		"mutates": false
+	},
+	"lint:architecture": {
+		"purpose": "Run the architecture plugin check over the source tree.",
+		"when": "Verify layer direction, slice isolation and file roles.",
+		"mode": "local",
+		"mutates": false
+	},
+	"lint:artifact": {
+		"purpose": "Verify the built artifact contract, including the source-map policy.",
+		"when": "Verify the production artifact before release.",
+		"mode": "full",
+		"mutates": false
+	},
+	"lint:budgets": {
+		"purpose": "Compare the built bundles against the performance budgets.",
+		"when": "Verify payload budgets after changing dependencies or routes.",
+		"mode": "full",
+		"mutates": false
+	},
+	"lint:fix": {
+		"purpose": "Apply ESLint and stylesheet fixes automatically.",
+		"when": "Clear mechanical lint findings before rerunning the lint task.",
+		"mode": "local",
+		"mutates": true
+	},
+	"lint:styles": {
+		"purpose": "Run the styles check and Stylelint over the stylesheets.",
+		"when": "Verify stylesheet naming and module conventions.",
+		"mode": "local",
+		"mutates": false
+	},
+	"lint:styles:fix": {
+		"purpose": "Apply Stylelint fixes and rerun the styles check.",
+		"when": "Clear mechanical stylesheet findings.",
+		"mode": "local",
+		"mutates": true
+	},
+	"prepare": {
+		"purpose": "Install the repository Git hooks.",
+		"when": "Set up a fresh checkout so hooks run before commit.",
+		"mode": "local",
+		"mutates": true
+	},
+	"proof:architecture": {
+		"purpose": "Run the architecture proof suite over the fixtures.",
+		"when": "Verify that the architecture rules still catch their fixture violations.",
+		"mode": "local",
+		"mutates": false
+	},
+	"release:prepare": {
+		"purpose": "Regenerate the compatibility release artifacts.",
+		"when": "Prepare a compatibility release across the pinned packages.",
+		"mode": "local",
+		"mutates": true
+	},
+	"release:verify": {
+		"purpose": "Verify that the release tag matches the compatibility manifest.",
+		"when": "Check the tag before publishing a release.",
+		"mode": "local",
+		"mutates": false
+	},
+	"setup": {
+		"purpose": "Install dependencies and the Playwright browser.",
+		"when": "Prepare a fresh checkout for local development.",
+		"mode": "local",
+		"mutates": true
+	},
+	"start": {
+		"purpose": "Serve the production build with the React Router server.",
+		"when": "Check the built application locally before deployment.",
+		"mode": "local",
+		"mutates": false
+	},
+	"template:setup": {
+		"purpose": "Prepare a generated project from the template.",
+		"when": "Initialise a fresh project from the template checkout.",
+		"mode": "local",
+		"mutates": true
+	},
+	"test": {
+		"purpose": "Start the unit test runner in watch mode.",
+		"when": "Iterate on a failing unit test locally.",
+		"mode": "local",
+		"mutates": false
+	},
+	"test:e2e": {
+		"purpose": "Run the end-to-end suite and report the gate result.",
+		"when": "Verify the end-to-end profiles before release.",
+		"mode": "release",
+		"mutates": false
+	},
+	"test:e2e:ui": {
+		"purpose": "Open Playwright in interactive UI mode.",
+		"when": "Debug a failing end-to-end scenario locally.",
+		"mode": "local",
+		"mutates": false
+	},
+	"test:unit": {
+		"purpose": "Run the unit and component test suite once.",
+		"when": "Verify behaviour after a change.",
+		"mode": "fast",
+		"mutates": false
+	},
+	"typecheck": {
+		"purpose": "Run route type generation and the TypeScript project build.",
+		"when": "Verify types after a change, or before opening a pull request.",
+		"mode": "local",
+		"mutates": false
+	},
+	"typegen": {
+		"purpose": "Generate the React Router route types.",
+		"when": "Routes changed and types must be regenerated before type checking.",
+		"mode": "fast",
+		"mutates": false
+	},
+	"validate": {
+		"purpose": "Run lint, type check, unit tests and the dead-code check in sequence.",
+		"when": "Run a broad local verification before opening a pull request.",
+		"mode": "local",
+		"mutates": false
+	}
+}
