@@ -1,0 +1,63 @@
+{
+	"schemaVersion": 1,
+	"source": "jst-mcp/src/composition/mcp.ts",
+	"tools": [
+		{
+			"name": "jst_start_task",
+			"purpose": "Return the project contract, the declared stack and the relevant architecture sections before implementation starts.",
+			"inputs": [
+				"projectRoot",
+				"brief"
+			]
+		},
+		{
+			"name": "jst_scaffold_slice",
+			"purpose": "Validate slice options and run the project-local generator, or preview the plan with dryRun.",
+			"inputs": [
+				"projectRoot",
+				"kind",
+				"name",
+				"options",
+				"dryRun"
+			]
+		},
+		{
+			"name": "jst_get_recipe",
+			"purpose": "Return one recipe section from the project skill.",
+			"inputs": [
+				"projectRoot",
+				"recipe"
+			]
+		},
+		{
+			"name": "jst_get_section",
+			"purpose": "Return the complete text of one architecture section when a summary was truncated.",
+			"inputs": [
+				"projectRoot",
+				"section"
+			]
+		},
+		{
+			"name": "jst_check",
+			"purpose": "Run a project gate and return the exit status with a bounded diagnostic summary.",
+			"inputs": [
+				"projectRoot",
+				"gate"
+			]
+		}
+	],
+	"sections": [
+		"Efficient agent loop",
+		"Model first",
+		"SOLID check",
+		"Ownership",
+		"DI boundary",
+		"Pattern choice",
+		"Preserve the kernel",
+		"Styling",
+		"Delivery check",
+		"Quality budget",
+		"Recipes"
+	],
+	"page": "docs/reference/mcp-tools.md"
+}

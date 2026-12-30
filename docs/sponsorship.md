@@ -1,3 +1,8 @@
+---
+title: Sponsoring JST
+audience: contributing
+---
+
 # Sponsoring JST
 
 JST is maintained as open-source infrastructure. Sponsorship funds work that keeps generated applications safe and maintainable:

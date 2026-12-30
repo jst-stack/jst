@@ -1,3 +1,8 @@
+---
+title: Roadmap
+audience: contributing
+---
+
 # Roadmap
 
 The roadmap communicates direction, not delivery dates. Concrete work is tracked in GitHub Issues and milestones; breaking proposals begin in [Discussions](https://github.com/jst-stack/jst/discussions).

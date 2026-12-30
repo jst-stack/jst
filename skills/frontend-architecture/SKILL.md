@@ -21,9 +21,9 @@ For every new entity, feature, module, or widget, run `npm run create:slice -- -
 
 Before JSX, identify the bounded context, domain state, invariants, use cases, and effectful boundaries. Then implement only the layers the use case needs:
 
-1. Domain types and pure models own vocabulary and invariants.
+1. Domain types and pure models own vocabulary and invariants. Keep the model layer free of framework and runtime imports.
 2. Consumer-owned ports describe required I/O with the least authority possible.
-3. Adapters implement browser, storage, HTTP, analytics, or other external effects.
+3. Adapters implement browser, storage, HTTP, analytics, or other external effects. Keep every browser and network effect inside an adapter.
 4. An application service owns use-case orchestration that remains meaningful without the current UI.
 5. A Reatom store is the MVVM view model for interaction state: presentation-derived state, pending state, optimistic projection, messages, and calls into application services.
 6. A feature entry observes the store and maps it to a props-driven view.
@@ -35,7 +35,7 @@ Static pages and trivial local controls do not need every layer. Stateful workfl
 - One owner per decision: routes compose, services orchestrate, stores expose view state, views render props.
 - Extend stable UI with composition and slots. Wrappers preserve native props, refs, semantics, and accessibility.
 - Keep contracts and dependency objects narrower than their implementations.
-- Domain policy owns ports; effectful adapters implement them at composition roots.
+- Domain policy owns ports; effectful adapters implement them at composition roots. Wire implementations in one composition root.
 
 ## Ownership
 
@@ -44,7 +44,7 @@ Static pages and trivial local controls do not need every layer. Stateful workfl
 - `features` own one user workflow and depend on entity contracts/UI, never on `app` or `pages`.
 - `entities` own domain types, models/mappers, repository ports/adapters, services, view-model stores, and entity UI.
 - `shared` contains product-agnostic infrastructure only. Promote code here after a second real consumer.
-- DTOs describe transport data only; never expose them to UI. `shared/api` owns generic HTTP mechanics. Entity API repositories own endpoints and typed request contracts. Services map/orchestrate domain data. Reatom stores expose loading, error, derived state, and user actions. Add runtime schema validation at an untrusted repository boundary.
+- DTOs describe transport data only; never expose them to UI. `shared/api` owns generic HTTP mechanics. Entity API repositories own endpoints and typed request contracts. Services map/orchestrate domain data. Reatom stores expose loading, error, derived state, and user actions. Parse transport payloads in the repository before returning the domain model. Add runtime schema validation at an untrusted repository boundary.
 
 Assign behavior to the layer that owns the decision, not the layer that happens to hold the data. An entity may own reusable domain state and domain-wide operations. An application service owns business orchestration that survives another UI. A feature view model owns interaction lifecycle: selection, filters, feature preferences, submission guards, optimistic projection, rollback/undo presentation, and user-facing outcome messages. If removing a feature makes a port, atom, or message meaningless, it belongs to that feature. Do not hide a feature in a thin proxy whose real behavior lives in an entity store, or hide an application use case inside a view model.
 
@@ -58,7 +58,7 @@ Directly import stable lower-layer code: types, pure models, mappers, and compon
 
 `useService` is a service locator for `app` and `pages` composition only. Lower layers receive dependencies through constructors or narrow feature injectors. Define a port/token beside its consumer and bind the adapter in a discovered `*.provider.ts` module.
 
-A feature entry may consume its injector and Reatom store. Files under `features/*/ui` must not import injectors, stores, services, repositories, or data adapters. Pass state and callbacks as props so views are independently testable and replaceable. A feature that needs page-owned state receives the minimum dependency object through its injector; it must not import `app`.
+A feature entry may consume its injector and Reatom store. Files under `features/*/ui` must not import injectors, stores, services, repositories, or data adapters. Pass state and actions into views through props. Views stay independently testable and replaceable. A feature that needs page-owned state receives the minimum dependency object through its injector; it must not import `app`.
 
 Choose dependency lifetime deliberately: application scope for immutable policy and truly shared infrastructure; request scope for SSR data and mutable request services; module/route scope for workflow state; local scope for component-owned presentation state. Never promote mutable feature state to an application singleton for convenience.
 
@@ -87,7 +87,7 @@ Removing the demo means deleting demo slices, not `src/app/container`, `src/shar
 
 ## Delivery check
 
-Keep transport failure and empty/loading states explicit. Test services/stores with substituted ports and user flows with role-based Playwright locators. Test names must describe behavior actually exercised; cover the risky transitions named in the request, not only the happy path. Tests obey the same public APIs and slice boundaries as production code—own a double locally or expose an intentional testing contract instead of importing another slice's private `__tests__` files. Run `npm run check`; it verifies layer rules, UI isolation, and the architecture kernel. Add abstractions only when the current slice proves they are needed.
+Keep transport failure and empty/loading states explicit. Test services/stores with substituted ports and user flows with role-based Playwright locators. Test names must describe behavior actually exercised; cover the risky transitions named in the request, not only the happy path. Tests obey the same public APIs and slice boundaries as production code—own a double locally or expose an intentional testing contract instead of importing another slice's private `__tests__` files. Run `npm run check`; it verifies layer rules, UI isolation, and the architecture kernel. Commit generated documentation regions and verify them in the fast gate. Add abstractions only when the current slice proves they are needed. Test each layer at its own boundary.
 
 Use `npm run lint:fix` once for mechanical import, formatting, and stylesheet repairs before investigating remaining diagnostics. Read the reported source and public rule documentation; do not inspect linter or framework package internals for ordinary repair. Split files/functions for remaining size or complexity findings instead of weakening configuration.
 
@@ -95,7 +95,7 @@ Treat every asynchronous state transition as potentially overlapping. Reads must
 
 Run Reatom behavior probes through Vitest, not standalone `node` scripts: its scheduler can keep the Node event loop active after a probe prints its result.
 
-Create slices with `npm run create:slice -- <entity|feature|module|widget> <lowerCamelName>`. Extract a proven boundary with `npm run create:package -- <lowerCamelName>`; the generated package must keep one public export, declared dependencies, an acyclic workspace graph, and a reviewed extraction ADR. Source files follow `<lowerCamelName>.<role>.ts(x)` and the role directories enforced by ESLint. Do not disable architecture, naming, effect-boundary, complexity, or size rules inline; split the responsibility or move it to the reported boundary.
+Create slices with `npm run create:slice -- <entity|feature|module|widget> <lowerCamelName>`. Extract a proven boundary with `npm run create:package -- <lowerCamelName>`; the generated package must keep one public export, declared dependencies, an acyclic workspace graph, and a reviewed extraction ADR. Source files follow `<lowerCamelName>.<role>.ts(x)` and the role directories enforced by ESLint. Do not disable architecture, naming, effect-boundary, complexity, or size rules inline; split the responsibility or move it to the reported boundary. Record reviewed deviations in the exception file, never inline.
 
 ## Quality budget
 

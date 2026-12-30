@@ -53,6 +53,7 @@ export default antfu(
 			'.codebase-memory/**',
 			'.react-router/**',
 			'build/**',
+			'docs/**',
 			'coverage/**',
 			'playwright-report/**',
 			'showcase/**',

@@ -64,6 +64,17 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
+      - name: Materialise the sibling workspace
+        run: |
+          clone() {
+            git clone --depth 1 "https://github.com/jst-stack/$1.git" "$RUNNER_WORKSPACE/$2"
+          }
+          clone eslint-plugin-architecture eslint-plugin-architecture
+          clone eslint-plugin-quality eslint-plugin-quality
+          clone eslint-plugin eslint-plugin-jst
+          clone create-jst create-jst
+          npm ci --no-audit --no-fund --prefix "$RUNNER_WORKSPACE/create-jst"
+
       - run: npm run check:release
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

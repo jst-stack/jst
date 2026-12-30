@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"questions": [
+		{ "id": "install-and-start", "question": "How do I install and start a project?", "expectedPage": "start/installation.md", "maxLinks": 2 },
+		{ "id": "first-slice", "question": "What is the first slice I should build?", "expectedPage": "start/walking-skeleton.md", "maxLinks": 2 },
+		{ "id": "architecture-rules", "question": "Which architecture rules will reject my change?", "expectedPage": "reference/architecture-rules.md", "maxLinks": 2 },
+		{ "id": "quality-rules", "question": "Which quality rules apply to components?", "expectedPage": "reference/quality-rules.md", "maxLinks": 2 },
+		{ "id": "diagnostic-meaning", "question": "What does this diagnostic code mean?", "expectedPage": "reference/diagnostics.md", "maxLinks": 2 },
+		{ "id": "command-meaning", "question": "Which command verifies what?", "expectedPage": "reference/commands.md", "maxLinks": 2 },
+		{ "id": "policy-field", "question": "What does this policy field control?", "expectedPage": "reference/configuration.md", "maxLinks": 2 },
+		{ "id": "generator-options", "question": "Which options does the slice generator accept?", "expectedPage": "reference/generators.md", "maxLinks": 2 },
+		{ "id": "version-pins", "question": "Which versions are pinned together?", "expectedPage": "reference/compatibility.md", "maxLinks": 2 },
+		{ "id": "view-model-separation", "question": "Why is my view model separate from my component?", "expectedPage": "concepts/ownership.md", "maxLinks": 2 },
+		{ "id": "network-call", "question": "Where do I put a network call?", "expectedPage": "concepts/effects.md", "maxLinks": 2 },
+		{ "id": "repository-test", "question": "How do I test the repository layer?", "expectedPage": "guides/testing.md", "maxLinks": 2 },
+		{ "id": "deployment", "question": "How do I deploy the built artifact?", "expectedPage": "operations/deployment.md", "maxLinks": 2 },
+		{ "id": "decision-record", "question": "How do I record a decision?", "expectedPage": "decisions/index.md", "maxLinks": 2 },
+		{ "id": "connect-agent", "question": "How do I connect an agent to this project?", "expectedPage": "ai/index.md", "maxLinks": 2 }
+	]
+}

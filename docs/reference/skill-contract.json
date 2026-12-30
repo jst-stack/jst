@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"source": "skills/frontend-architecture/SKILL.md",
+	"maxBytes": 16384,
+	"maxLines": 174,
+	"sections": [
+		"Efficient agent loop",
+		"Model first",
+		"SOLID check",
+		"Ownership",
+		"DI boundary",
+		"Pattern choice",
+		"Preserve the kernel",
+		"Styling",
+		"Delivery check",
+		"Quality budget",
+		"Recipes"
+	],
+	"recipes": [
+		"http-entity",
+		"mock-http-ssr",
+		"persistence-entity",
+		"stateful-feature",
+		"route-composition",
+		"optimistic-mutation"
+	],
+	"consumer": {
+		"package": "@jst-stack/mcp",
+		"tools": [
+			"jst_get_section",
+			"jst_get_recipe"
+		]
+	}
+}

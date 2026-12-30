@@ -1,0 +1,99 @@
+{
+	"schemaVersion": 1,
+	"source": "files.roleDirectories from the installed @jst-stack/eslint-plugin-architecture policy",
+	"layers": [
+		{
+			"layer": "model",
+			"testType": "node:test unit",
+			"asserts": "Business decisions, invariants and derived selectors.",
+			"mocking": "No substitution: the model has no dependencies.",
+			"naming": "<name>.model.ts beside a <name>.model.test.ts",
+			"roleDirectories": [
+				"model",
+				"builder",
+				"action",
+				"invalidate"
+			]
+		},
+		{
+			"layer": "mapper",
+			"testType": "node:test unit",
+			"asserts": "Field-by-field conversion from a parsed transport shape to the domain model.",
+			"mocking": "A parsed fixture payload, never the network.",
+			"naming": "<name>.mapper.ts beside a <name>.mapper.test.ts",
+			"roleDirectories": [
+				"mapper",
+				"dto"
+			]
+		},
+		{
+			"layer": "parser",
+			"testType": "node:test unit",
+			"asserts": "Rejection of payloads that do not satisfy the schema.",
+			"mocking": "A schema fixture; no live service.",
+			"naming": "<name>.parser.ts beside a <name>.parser.test.ts",
+			"roleDirectories": [
+				"parser",
+				"schema"
+			]
+		},
+		{
+			"layer": "repository adapter",
+			"testType": "node:test unit",
+			"asserts": "One request issued, one parse performed and one mapped model returned.",
+			"mocking": "A stub gateway that returns a fixture payload.",
+			"naming": "<name>.repository.ts beside a <name>.repository.test.ts",
+			"roleDirectories": [
+				"repository",
+				"gateway",
+				"adapter",
+				"persister",
+				"handler"
+			]
+		},
+		{
+			"layer": "service",
+			"testType": "node:test unit",
+			"asserts": "Orchestration across adapters and stores, including failure paths.",
+			"mocking": "Stubbed adapters that record their calls.",
+			"naming": "<name>.service.ts beside a <name>.service.test.ts",
+			"roleDirectories": [
+				"service"
+			]
+		},
+		{
+			"layer": "view model",
+			"testType": "node:test unit",
+			"asserts": "Derived view state and the actions a view can dispatch.",
+			"mocking": "Stubbed stores and adapters.",
+			"naming": "<name>.viewModel.ts beside a <name>.viewModel.test.ts",
+			"roleDirectories": [
+				"viewModel",
+				"store"
+			]
+		},
+		{
+			"layer": "component",
+			"testType": "vitest component test",
+			"asserts": "Rendered output for the props a view model supplies.",
+			"mocking": "Props only; no stores and no network.",
+			"naming": "<name>.component.tsx beside a <name>.component.test.tsx",
+			"roleDirectories": [
+				"component"
+			]
+		},
+		{
+			"layer": "route",
+			"testType": "playwright end-to-end test",
+			"asserts": "The user-visible outcome across the assembled application.",
+			"mocking": "The real stack with the documented mock profile.",
+			"naming": "<name>.route.ts covered by a scenario in e2e/",
+			"roleDirectories": [
+				"entry",
+				"public",
+				"provider",
+				"injector"
+			]
+		}
+	]
+}
