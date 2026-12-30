@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
 	"template": {
-		"releaseTag": "v0.4.43",
-		"version": "0.4.43"
+		"releaseTag": "v0.4.44",
+		"version": "0.4.44"
 	},
 	"runtime": {
 		"node": ">=24.15.0 <25"
@@ -13,6 +13,6 @@
 	},
 	"packages": {
 		"@jst-stack/eslint-plugin": ">=1.1.0 <1.2.0",
-		"create-jst": ">=0.4.0 <0.5.0"
+		"create-jst": ">=1.0.0 <1.1.0"
 	}
 }
