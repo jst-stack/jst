@@ -13,7 +13,7 @@ The template, the rule packages, the initializer and the integration server rele
 
 | Subject | Pinned range | Version |
 | --- | --- | --- |
-| template | v0.4.44 | 0.4.44 |
+| template | v0.4.45 | 0.4.45 |
 | node | >=24.15.0 <25 |  |
 | npm | >=11 <12 |  |
 | pnpm | >=10 <11 |  |
