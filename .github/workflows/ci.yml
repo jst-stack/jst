@@ -71,7 +71,7 @@ jobs:
           }
           clone eslint-plugin-architecture eslint-plugin-architecture
           clone eslint-plugin-quality eslint-plugin-quality
-          clone eslint eslint-plugin-jst
+          clone eslint-plugin eslint-plugin-jst
           clone create-jst create-jst
           npm ci --no-audit --no-fund --prefix "$RUNNER_WORKSPACE/create-jst"
 

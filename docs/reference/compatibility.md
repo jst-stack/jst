@@ -16,7 +16,7 @@ The template, the rule packages, the initializer and the integration server rele
 | node | >=24.15.0 <25 |  |
 | npm | >=11 <12 |  |
 | pnpm | >=10 <11 |  |
-| @jst-stack/eslint-plugin | >=1.0.0 <1.1.0 |  |
+| @jst-stack/eslint-plugin | >=1.1.0 <1.2.0 |  |
 | create-jst | >=0.4.0 <0.5.0 |  |
 <!-- /docs:generated:compatibility-table -->
 
