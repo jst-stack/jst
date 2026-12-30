@@ -10,12 +10,14 @@ JST is a React application foundation whose architecture is enforced in the edit
 ## Start here
 
 <!-- docs:generated:start-here -->
+
 | Start here | Page |
 | --- | --- |
 | [Set up a project](start/installation.md) | `start/installation.md` |
 | [Walk the first slice](start/walking-skeleton.md) | `start/walking-skeleton.md` |
 | [Read the architecture rules](reference/architecture-rules.md) | `reference/architecture-rules.md` |
 | [Check what changed](updates/index.md) | `updates/index.md` |
+
 <!-- /docs:generated:start-here -->
 
 ## Sections

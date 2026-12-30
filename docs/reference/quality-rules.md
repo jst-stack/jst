@@ -10,6 +10,7 @@ The quality plugin reports component and state hygiene. These rules are independ
 ## The rules
 
 <!-- docs:generated:quality-rules-index -->
+
 | Identifier | Prohibition | Repair command | Anchor |
 | --- | --- | --- | --- |
 | `quality/modal-dialog` | Require verifiable primitives for every custom dialog surface. | `npm run lint` | quality/modal-dialog |
@@ -23,6 +24,7 @@ The quality plugin reports component and state hygiene. These rules are independ
 | `quality/no-module-side-effect` | Keep module scope free of implicit side effects. | `npm run lint` | quality/no-module-side-effect |
 | `quality/no-shared-state-mutation` | Reject direct mutation of shared store state. | `npm run lint` | quality/no-shared-state-mutation |
 | `quality/no-unexplained-disable` | Require a concrete reason for every ESLint suppression and reject file-wide disables. | `npm run lint` | quality/no-unexplained-disable |
+
 <!-- /docs:generated:quality-rules-index -->
 
 ## Exceptions

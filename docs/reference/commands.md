@@ -10,6 +10,7 @@ Every task in the task manifest appears below with the moment to use it, whether
 ## The tasks
 
 <!-- docs:generated:command-table -->
+
 | Command | When to use | Fast or full | Can change files | Runs in CI |
 | --- | --- | --- | --- | --- |
 | `npm run audit:development` | Check whether a development advisory needs an upgrade. | local only | no | no |
@@ -52,6 +53,7 @@ Every task in the task manifest appears below with the moment to use it, whether
 | `npm run typecheck` | Verify types after a change, or before opening a pull request. | local only | no | no |
 | `npm run typegen` | Routes changed and types must be regenerated before type checking. | fast | no | yes |
 | `npm run validate` | Run a broad local verification before opening a pull request. | local only | no | no |
+
 <!-- /docs:generated:command-table -->
 
 ## Gate sets

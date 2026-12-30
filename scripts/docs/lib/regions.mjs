@@ -68,10 +68,11 @@ export function unknownRegions(regions, names = REGION_NAMES) {
 }
 
 function renderRegion(name, content) {
-	const body = content.replace(/\r\n/gu, '\n').replace(/\s+$/u, '')
+	const body = content.replace(/\r\n/gu, '\n').replace(/^\n+|\s+$/gu, '')
 	const start = `<!-- docs:generated:${name} -->`
 	const end = `<!-- /docs:generated:${name} -->`
-	return [start, body, end].join('\n')
+	const block = body === '' ? [start, end] : [start, '', body, '', end]
+	return block.join('\n')
 }
 
 export function replaceRegion(text, name, content) {

@@ -10,6 +10,7 @@ The template, the rule packages, the initializer and the integration server rele
 ## The pinned versions
 
 <!-- docs:generated:compatibility-table -->
+
 | Subject | Pinned range | Version |
 | --- | --- | --- |
 | template | v0.4.43 | 0.4.43 |
@@ -18,6 +19,7 @@ The template, the rule packages, the initializer and the integration server rele
 | pnpm | >=10 <11 |  |
 | @jst-stack/eslint-plugin | >=1.1.0 <1.2.0 |  |
 | create-jst | >=0.4.0 <0.5.0 |  |
+
 <!-- /docs:generated:compatibility-table -->
 
 ## What a pin means

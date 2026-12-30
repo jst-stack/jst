@@ -10,6 +10,7 @@ Every check emits codes from a stable namespace, and every code is listed here w
 ## The codes
 
 <!-- docs:generated:diagnostics-index -->
+
 | Code | Family | Repair command | Anchor |
 | --- | --- | --- | --- |
 | `architecture.kernel-dependency` | architecture | `npm run lint:architecture` | architecture.kernel-dependency |
@@ -58,6 +59,7 @@ Every check emits codes from a stable namespace, and every code is listed here w
 | `workspace.root-registration` | workspace | `npm run check:workspaces` | workspace.root-registration |
 | `workspace.undeclared-dependency` | workspace | `npm run check:workspaces` | workspace.undeclared-dependency |
 | `workspace.wildcard-export` | workspace | `npm run check:workspaces` | workspace.wildcard-export |
+
 <!-- /docs:generated:diagnostics-index -->
 
 ## Families

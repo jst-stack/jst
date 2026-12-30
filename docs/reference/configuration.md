@@ -10,6 +10,7 @@ The policy is declared once and read by every check. This page documents every p
 ## The fields
 
 <!-- docs:generated:configuration-fields -->
+
 | Field | Meaning | Default | Example | Consumers |
 | --- | --- | --- | --- | --- |
 | `architecture` | Container for the repository layout the architecture checks and rules read. | no default | {} | architecture-1, architecture-2 |
@@ -83,6 +84,7 @@ The policy is declared once and read by every check. This page documents every p
 | `ui` | Container for the UI-boundary settings the ui-contract rule reads. | no default | {} | ui-1, ui-2 |
 | `ui.forbiddenImportPatterns` | Import patterns a UI file may not use. | `["{alias}app/**","**/*.injector","**/*.store","**/data/**","**/repository/**","**/services/**"]` | ["{alias}app/**","**/*.store"] | ui-forbiddenImportPatterns-1 |
 | `ui.statePackages` | State-management packages a UI file may not import. | `["@apollo/client","@reduxjs/","@reatom/","@tanstack/react-query","effector","jotai","mobx","redux","zustand"]` | ["@reduxjs/"] | ui-statePackages-1, ui-statePackages-2 |
+
 <!-- /docs:generated:configuration-fields -->
 
 ## Consumers
