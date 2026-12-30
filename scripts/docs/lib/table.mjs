@@ -1,5 +1,5 @@
 function escapeCell(value) {
-	return String(value).replace(/\|/gu, '\\|').replace(/\r?\n/gu, ' ')
+	return String(value).replace(/\\/gu, '\\\\').replace(/\|/gu, '\\|').replace(/\r?\n/gu, ' ')
 }
 
 export function renderTable(headers, rows) {

@@ -4,6 +4,23 @@ import { loadPages } from '../lib/pages.mjs'
 import { finding, fromReadFailure } from '../report.mjs'
 import { resolveTarget } from './links.mjs'
 
+function withoutComments(body) {
+	let text = ''
+	let rest = body
+	for (;;) {
+		const start = rest.indexOf('<!--')
+		if (start === -1) {
+			return text + rest
+		}
+		text += rest.slice(0, start)
+		const end = rest.indexOf('-->', start + 4)
+		if (end === -1) {
+			return text
+		}
+		rest = rest.slice(end + 3)
+	}
+}
+
 const QUESTION_FILE = 'docs/reference/usability-questions.json'
 
 function distances(pages) {
@@ -106,7 +123,7 @@ export async function checkUsability(root) {
 			}))
 			continue
 		}
-		const showsContent = page.body.replace(/<!--[\s\S]*?-->/gu, '').trim().length > 200
+		const showsContent = withoutComments(page.body).trim().length > 200
 		if (!showsContent) {
 			findings.push(finding({
 				actual: 'the landing page carries no substantive prose',

@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process'
+import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { promisify } from 'node:util'
 import { ReadFailure, readJson } from '../lib/errors.mjs'
@@ -46,7 +47,7 @@ function parseUsageOptions(usage) {
 }
 
 export async function readGeneratorSources(repoRoot) {
-	const dir = `${repoRoot.replace(/[\\/]js-template$/u, '')}/create-jst`
+	const dir = join(dirname(repoRoot), 'create-jst')
 	const manifest = await readJson(`${dir}/package.json`, 'create-jst/package.json', `${dir}/package.json`)
 	const bins = manifest.bin ?? {}
 	const commands = []

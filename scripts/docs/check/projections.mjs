@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { checkoutBranch, checkoutState, projectionPage, readProjectionPlan } from '../generate/projections.mjs'
 import { ReadFailure } from '../lib/errors.mjs'
 import { finding, fromReadFailure } from '../report.mjs'
@@ -21,7 +21,7 @@ export function pointerDivergence(entry, text) {
 export async function checkProjections(root, shared) {
 	let plan
 	try {
-		plan = await readProjectionPlan(root, shared?.workspaceRoot ?? root.replace(/\/js-template$/u, ''))
+		plan = await readProjectionPlan(root, shared?.workspaceRoot ?? dirname(root))
 	}
 	catch (error) {
 		if (error instanceof ReadFailure) {

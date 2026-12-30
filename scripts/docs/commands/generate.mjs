@@ -1,3 +1,4 @@
+import { dirname } from 'node:path'
 import { readProjectionPlan, writeProjections } from '../generate/projections.mjs'
 import { generateAll } from '../generate/regions.mjs'
 import { ReadFailure } from '../lib/errors.mjs'
@@ -7,7 +8,7 @@ export async function runGenerate(root, options, streams) {
 	const started = Date.now()
 	const findings = []
 	if (options.projections) {
-		const workspaceRoot = options.workspaceRoot ?? root.replace(/[\\/]js-template$/u, '')
+		const workspaceRoot = options.workspaceRoot ?? dirname(root)
 		const plan = await readProjectionPlan(root, workspaceRoot)
 		const written = await writeProjections(plan, { dryRun: options.check })
 		options.onProjections?.(written)

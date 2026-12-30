@@ -15,7 +15,7 @@
 			"responsibility": "Architecture lint rules, the policy schema and the check diagnostics.",
 			"status": "canonical",
 			"versionSource": "js-template/jst.compatibility.json",
-			"branch": "feat/001-enforceable-contracts"
+			"branch": "main"
 		},
 		{
 			"repository": "jst-stack/eslint-plugin-quality",
@@ -24,7 +24,7 @@
 			"responsibility": "Source-quality lint rules for React and TypeScript code.",
 			"status": "canonical",
 			"versionSource": "js-template/jst.compatibility.json",
-			"branch": "feat/001-enforceable-contracts"
+			"branch": "main"
 		},
 		{
 			"repository": "jst-stack/eslint-plugin",
@@ -33,7 +33,7 @@
 			"responsibility": "Compatibility bundle re-exporting the architecture and quality rule sets.",
 			"status": "canonical",
 			"versionSource": "js-template/jst.compatibility.json",
-			"branch": "feat/001-enforceable-contracts"
+			"branch": "main"
 		},
 		{
 			"repository": "jst-stack/eslint-plugin",

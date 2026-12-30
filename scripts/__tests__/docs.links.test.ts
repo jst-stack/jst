@@ -47,7 +47,7 @@ describe('docs link check', () => {
 			const result = await checkLinks(tree.root) as CheckResult
 			const anchor = result.findings.find(finding => finding.subject.includes('missing-heading'))
 			expect(anchor?.actual).toContain('anchor does not exist')
-			const absolute = result.findings.find(finding => finding.subject.includes('https://github.com'))
+			const absolute = result.findings.find(finding => finding.subject === 'index.md -> https://github.com/jst-stack/jst/blob/main/docs/guides/index.md')
 			expect(absolute?.actual).toContain('absolute repository URL')
 		}
 		finally {

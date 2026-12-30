@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { ReadFailure, readJson } from '../lib/errors.mjs'
 import { validateNode } from '../lib/schema.mjs'
 import { finding, fromReadFailure } from '../report.mjs'
@@ -31,7 +31,7 @@ export async function checkConfiguration(root) {
 		defaults = await readPolicyDefaults()
 		records = await readJson(join(root, 'docs/reference/configuration.fields.json'), 'configuration fields', join(root, 'docs/reference/configuration.fields.json'))
 		consumers = await readJson(join(root, 'docs/reference/configuration.consumers.json'), 'configuration consumers', join(root, 'docs/reference/configuration.consumers.json'))
-		workspaceRoot = root.replace(/\/js-template$/u, '')
+		workspaceRoot = dirname(root)
 	}
 	catch (error) {
 		if (error instanceof ReadFailure) {
@@ -84,13 +84,7 @@ export async function checkConfiguration(root) {
 		}
 		const node = schemaByPath.get(path)?.node
 		if (typeof record.example === 'string' && record.example.trim() !== '') {
-			let exampleValue = record.example
-			try {
-				exampleValue = JSON.parse(record.example)
-			}
-			catch {
-				exampleValue = record.example
-			}
+			const exampleValue = parseExample(record.example)
 			const problems = []
 			validateNode(node, exampleValue, path, problems, item => resolveSchemaNode(schema.schema, item))
 			if (problems.length > 0) {
@@ -196,6 +190,15 @@ export async function checkConfiguration(root) {
 	return {
 		counts: { fields: schemaPaths.size },
 		findings,
+	}
+}
+
+function parseExample(text) {
+	try {
+		return JSON.parse(text)
+	}
+	catch {
+		return text
 	}
 }
 
