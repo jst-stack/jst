@@ -2,6 +2,10 @@
 
 Notable changes to the JST application template are documented here.
 
+## 0.4.45
+
+- Upgrade the bundled MCP server to 1.0.1.
+
 ## 0.4.44
 
 - Advertise create-jst 1.x compatibility and ship the unified documentation.
