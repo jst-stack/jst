@@ -2,6 +2,10 @@
 
 Notable changes to the JST application template are documented here.
 
+## 0.4.44
+
+- Advertise create-jst 1.x compatibility and ship the unified documentation.
+
 ## 0.4.43
 
 - Accept standalone generated slices in the dead-code gate.

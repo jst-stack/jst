@@ -13,12 +13,12 @@ The template, the rule packages, the initializer and the integration server rele
 
 | Subject | Pinned range | Version |
 | --- | --- | --- |
-| template | v0.4.43 | 0.4.43 |
+| template | v0.4.44 | 0.4.44 |
 | node | >=24.15.0 <25 |  |
 | npm | >=11 <12 |  |
 | pnpm | >=10 <11 |  |
 | @jst-stack/eslint-plugin | >=1.1.0 <1.2.0 |  |
-| create-jst | >=0.4.0 <0.5.0 |  |
+| create-jst | >=1.0.0 <1.1.0 |  |
 
 <!-- /docs:generated:compatibility-table -->
 

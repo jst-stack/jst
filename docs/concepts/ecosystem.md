@@ -23,7 +23,7 @@ Add the record to the catalog with its responsibility and its version source, ad
 
 | Repository | Checkout | Package | Pinned version | Status | Responsibility |
 | --- | --- | --- | --- | --- | --- |
-| jst-stack/create-jst | `create-jst` | `create-jst` | >=0.4.0 <0.5.0 | canonical | Project initializer and migration command for generated JST projects. |
+| jst-stack/create-jst | `create-jst` | `create-jst` | >=1.0.0 <1.1.0 | canonical | Project initializer and migration command for generated JST projects. |
 | jst-stack/eslint-plugin | `eslint-plugin` | none | not versioned | stale | Earlier compatibility checkout superseded by the canonical bundle checkout. |
 | jst-stack/eslint-plugin | `eslint-plugin-jst` | `@jst-stack/eslint-plugin` | >=1.1.0 <1.2.0 | canonical | Compatibility bundle re-exporting the architecture and quality rule sets. |
 | jst-stack/eslint-plugin-architecture | `eslint-plugin-architecture` | `@jst-stack/eslint-plugin-architecture` | not versioned | canonical | Architecture lint rules, the policy schema and the check diagnostics. |
