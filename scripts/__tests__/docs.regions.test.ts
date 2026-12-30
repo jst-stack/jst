@@ -42,4 +42,28 @@ describe('docs regions', () => {
 		expect(replaced).toBe(['Before.', '', region('start-here', 'fresh'), '', 'After.'].join(NL))
 		expect(replaceRegion(text, 'agent-tools', 'fresh')).toBeNull()
 	})
+
+	it('separates the region body from the markers with blank lines', () => {
+		const text = ['Before.', '', region('start-here', 'stale'), '', 'After.'].join(NL)
+		const replaced = replaceRegion(text, 'start-here', '| a | b |\n| --- | --- |\n| 1 | 2 |') as string
+		expect(replaced).toBe([
+			'Before.',
+			'',
+			open('start-here'),
+			'',
+			'| a | b |',
+			'| --- | --- |',
+			'| 1 | 2 |',
+			'',
+			close('start-here'),
+			'',
+			'After.',
+		].join(NL))
+	})
+
+	it('writes an empty region without a blank body line', () => {
+		const text = ['Before.', '', region('start-here', 'stale'), '', 'After.'].join(NL)
+		const replaced = replaceRegion(text, 'start-here', '') as string
+		expect(replaced).toBe(['Before.', '', open('start-here'), close('start-here'), '', 'After.'].join(NL))
+	})
 })

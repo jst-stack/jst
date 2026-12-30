@@ -10,6 +10,7 @@ The slice generator, the agent setup command and the migration tool each declare
 ## The options
 
 <!-- docs:generated:generator-options -->
+
 | Command | Option | Value | Meaning |
 | --- | --- | --- | --- |
 | `create-jst` | `--color-scheme` | scheme | light, dark, or auto |
@@ -37,6 +38,7 @@ The slice generator, the agent setup command and the migration tool each declare
 | `jst migrate` | `--dry-run` |  |  |
 | `jst migrate` | `--from` | version |  |
 | `jst migrate` | `--to` | version |  |
+
 <!-- /docs:generated:generator-options -->
 
 ## Choosing options

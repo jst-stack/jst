@@ -20,6 +20,7 @@ A hand-written list of repositories goes stale the first time a package is renam
 Add the record to the catalog with its responsibility and its version source, add the package to the compatibility manifest, then run the generator. The check reports any missing half.
 
 <!-- docs:generated:ecosystem-table -->
+
 | Repository | Checkout | Package | Pinned version | Status | Responsibility |
 | --- | --- | --- | --- | --- | --- |
 | jst-stack/create-jst | `create-jst` | `create-jst` | >=0.4.0 <0.5.0 | canonical | Project initializer and migration command for generated JST projects. |
@@ -30,6 +31,7 @@ Add the record to the catalog with its responsibility and its version source, ad
 | jst-stack/jst | `js-template` | none | not versioned | canonical | Template repository that owns the documentation home, the architecture policy and the quality gates. |
 | jst-stack/jst-mcp | `jst-mcp` | `@jst-stack/mcp` | not versioned | canonical | Agent integration server exposing task, scaffold, recipe, section and gate tools. |
 | jst-stack/jst-showcase | `jst-showcase` | none | not versioned | out-of-scope | Example application built from the template, outside the documentation contract. |
+
 <!-- /docs:generated:ecosystem-table -->
 
 ## Related

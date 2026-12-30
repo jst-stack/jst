@@ -22,9 +22,8 @@ export function page(title, audience, body) {
 }
 
 export function region(name, content) {
-	return [
-		`<!-- docs:generated:${name} -->`,
-		content,
-		`<!-- /docs:generated:${name} -->`,
-	].join(String.fromCharCode(10))
+	const block = content === ''
+		? [`<!-- docs:generated:${name} -->`, `<!-- /docs:generated:${name} -->`]
+		: [`<!-- docs:generated:${name} -->`, '', content, '', `<!-- /docs:generated:${name} -->`]
+	return block.join(String.fromCharCode(10))
 }

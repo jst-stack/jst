@@ -10,6 +10,7 @@ The architecture plugin reports the rules below. Each rule forbids one structure
 ## The rules
 
 <!-- docs:generated:architecture-rules-index -->
+
 | Identifier | Prohibition | Repair command | Anchor |
 | --- | --- | --- | --- |
 | `architecture/disable-directive` | Require reviewed policy exceptions instead of inline JST rule disables. | `npm run lint:architecture` | architecture/disable-directive |
@@ -20,6 +21,7 @@ The architecture plugin reports the rules below. Each rule forbids one structure
 | `architecture/import-contract` | Enforce exact layer direction and slice isolation. | `npm run lint:architecture` | architecture/import-contract |
 | `architecture/transport-boundary` | Keep transport shapes at the repository boundary and return the mapper result. | `npm run lint:architecture` | architecture/transport-boundary |
 | `architecture/ui-contract` | Keep view modules independent from orchestration dependencies. | `npm run lint:architecture` | architecture/ui-contract |
+
 <!-- /docs:generated:architecture-rules-index -->
 
 ## Exceptions

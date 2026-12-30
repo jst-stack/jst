@@ -10,6 +10,7 @@ Every term these pages rely on is defined here once. The definitions are rendere
 ## Terms
 
 <!-- docs:generated:glossary-index -->
+
 ### adapter
 
 The module that owns one external effect and exposes it as a plain function the rest of the slice calls.
@@ -105,6 +106,7 @@ The payload type that arrives from the network before it is parsed and mapped.
 ### view model
 
 The module that derives view state and actions and hands them to a view as props.
+
 <!-- /docs:generated:glossary-index -->
 
 ## How a term gets here

@@ -12,6 +12,7 @@ A test belongs to the layer it asserts. This guide maps each layer to its test t
 The table below is generated from the layer map, which is checked against the role directories declared in the installed policy. When a role directory gains a layer, the table gains a row.
 
 <!-- docs:generated:test-layer-table -->
+
 | Layer | Test type | What it asserts | Allowed substitution | File naming |
 | --- | --- | --- | --- | --- |
 | model | node:test unit | Business decisions, invariants and derived selectors. | No substitution: the model has no dependencies. | <name>.model.ts beside a <name>.model.test.ts |
@@ -22,6 +23,7 @@ The table below is generated from the layer map, which is checked against the ro
 | view model | node:test unit | Derived view state and the actions a view can dispatch. | Stubbed stores and adapters. | <name>.viewModel.ts beside a <name>.viewModel.test.ts |
 | component | vitest component test | Rendered output for the props a view model supplies. | Props only; no stores and no network. | <name>.component.tsx beside a <name>.component.test.tsx |
 | route | playwright end-to-end test | The user-visible outcome across the assembled application. | The real stack with the documented mock profile. | <name>.route.ts covered by a scenario in e2e/ |
+
 <!-- /docs:generated:test-layer-table -->
 
 ## Run the suite you changed

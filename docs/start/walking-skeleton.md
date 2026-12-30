@@ -12,6 +12,7 @@ A walking skeleton is one slice that goes all the way from a transport shape to 
 The flow below is the shortest sequence that keeps the gate green while you work. Each step is a task you can run on its own, which matters when a later step fails and you need to know what broke.
 
 <!-- docs:generated:recommended-flow -->
+
 | Step | Command | Purpose |
 | --- | --- | --- |
 | 1 | `npm run dev` | Start the development server with hot reload. |
@@ -21,6 +22,7 @@ The flow below is the shortest sequence that keeps the gate green while you work
 | 5 | `npm run lint` | Run ESLint with zero tolerated warnings plus the style and architecture lint checks. |
 | 6 | `npm run check` | Run the gate over the selected step set. |
 | 7 | `npm run check:release` | Run the release gate and the production audit. |
+
 <!-- /docs:generated:recommended-flow -->
 
 ## Build the slice

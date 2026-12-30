@@ -10,6 +10,7 @@ The project-local integration server exposes five tools. The table below is gene
 ## The tools
 
 <!-- docs:generated:agent-tools -->
+
 | Tool | Purpose | Required inputs |
 | --- | --- | --- |
 | `jst_check` | Run a project gate and return the exit status with a bounded diagnostic summary. | projectRoot, gate |
@@ -17,6 +18,7 @@ The project-local integration server exposes five tools. The table below is gene
 | `jst_get_section` | Return the complete text of one architecture section when a summary was truncated. | projectRoot, section |
 | `jst_scaffold_slice` | Validate slice options and run the project-local generator, or preview the plan with dryRun. | projectRoot, kind, name, options, dryRun |
 | `jst_start_task` | Return the project contract, the declared stack and the relevant architecture sections before implementation starts. | projectRoot, brief |
+
 <!-- /docs:generated:agent-tools -->
 
 ## What each tool touches
